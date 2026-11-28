@@ -195,6 +195,6 @@ for STYLE in ('bars',):
                 transform=offset_copy(ax.transAxes, fig=fig, y=TITLE_PAD, units='points'))
     fig.subplots_adjust(left=0.08, right=0.98, top=0.95, bottom=0.10, wspace=0.12, hspace=0.42)
     for ext in ('png', 'pdf'):
-        fig.savefig(FIG / f'{PREFIX}_nwis_comparison{TAG}.{ext}', dpi=400)
+        fig.savefig((FIG / 'supplement' if TAG else FIG) / f'{PREFIX}_nwis_comparison{TAG}.{ext}', dpi=400)   # supplement/ (2026-11-28)
     plt.close(fig)
     print('saved', STYLE)

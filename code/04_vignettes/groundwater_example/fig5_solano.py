@@ -1,21 +1,20 @@
 """
-Figure 5 (DRAFT, 2026-11-16): restored groundwater levels in Solano County (USGS Water-Supply Paper 1464,
-Thomasson and others, 1960, Appendix B; project doc 2809). Same layout and colours as Figure 4.
+Figure 5: restored groundwater levels in Solano County (USGS Water-Supply Paper 1464, Thomasson and others,
+1960, Appendix B; project doc 2809). Two panels side by side (Annette 2026-11-28; the earlier four-panel draft
+with the per-decade bars and the 8/1E-15B1 hydrograph is in manuscript/figures/archived/).
 
 a  Map: DWR Bulletin 118 subbasins that hold the restored wells (Solano, Yolo, Suisun-Fairfield).
    Restored wells (solano_wsp1464_wells_located.csv: PLSS section centroid / grid / NWIS coordinates) vs
    NWIS groundwater wells in the same subbasins with a water-level reading <= 1979 (nwis_years_gw.csv).
-c  Well 8/1E-15B1 (NWIS 383248121505501): NWIS readings 1931-1979 and the restored readings 1931-1951.
-   Restored values are depth below land-surface datum as printed + 1.7 ft (constant difference to NWIS at
-   all 26 shared dates with complete values, +/-0.04 ft; cause not established).
-b  Wells with water-level readings per decade, restored vs NWIS, same subbasins.
-c  (above as b)
-d  Putah-area network 1931-1951: median and 25-75th percentile of the restored wells' annual mean depth,
-   NWIS 15B1 annual means, and wells measured per year (restored vs NWIS in the same area). Replaced the
-   single-well panel (5/2W-32A1, record has gaps) on 2026-11-16; one-well alternative = fig5_alt_36R1.py.
+b  Putah-area network 1931-1951, ALL wells: median and 25-75th percentile of the restored wells' annual mean
+   depth (as printed, below land-surface datum; NO datum adjustment, Annette 2026-11-28), NWIS 8/1E-15B1
+   annual means (as held in NWIS), and wells measured per year (restored vs NWIS in the same area).
+   NOTE for the caption: for 1931-1963 NWIS holds 15B1 readings 1.7 ft deeper than printed
+   (data/analysis/gw_example/nwis_offset_15B1_by_period.csv).
 Plotted readings: static levels only (restored: no footnote, value not truncated; NWIS: qualifier 'Static').
+--all-readings: also footnoted / truncated readings -> fig5_solano_all_readings (draft).
 
-Output: manuscript/figures/fig5_solano.png/.pdf (draft), data/analysis/gw_example/fig5_decade_counts.csv
+Output: manuscript/figures/fig5_solano.png/.pdf, data/analysis/gw_example/fig5_decade_counts.csv
 """
 import sys
 from pathlib import Path
@@ -25,6 +24,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
+from matplotlib.transforms import offset_copy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -38,12 +38,20 @@ G = A / 'gw_example'
 FIG = ROOT / 'manuscript/figures'
 # Figure 3 scheme in all figures (Annette 2026-11-19, fig_style.py): restored blue, NWIS grey, both gold
 RESTORED, NWIS_C, NWIS_LIGHT, BOTH, STAR = S.RESTORED, S.NWIS_DARK, '#C4C4C4', S.BOTH, 'white'
-OFFSET = 1.7
 S.apply()
 
 w = pd.read_csv(G / 'solano_wsp1464_wells_located.csv')
 rd = pd.read_csv(G / 'solano_wsp1464_readings.csv', parse_dates=['date'])
 rd['static'] = rd.footnote.isna() & rd.depth_ft.notna() & rd.note.isna()
+# --all-readings (Annette 2026-11-28): also plot readings with a footnote or a value whose tenths digit may be
+# lost ('25.'); readings with no number (82 in the Putah area) still cannot be plotted. Draft output.
+ALL = '--all-readings' in sys.argv
+rd['added'] = False
+if ALL:
+    rd['added'] = rd.depth_ft.notna() & ~rd.static
+    rd['static'] = rd.depth_ft.notna()
+    print('all readings: added', int(rd.added.sum()), 'footnoted/truncated readings')
+NAME = 'fig5_solano' + ('_all_readings' if ALL else '')
 
 b = gpd.read_file(A / 'spatial/sgma/sgma_2019_basin_prioritization.geojson')
 b['geometry'] = b.geometry.make_valid().buffer(0)
@@ -76,95 +84,64 @@ import matplotlib.patheffects as pe  # noqa: E402
 HALO = [pe.withStroke(linewidth=2.2, foreground='white')]
 first = ny.groupby('site_no').year.min()
 ng['early'] = ng.site_no.map(first) < 1950
+TPAD = 4   # title pad (points); panel letters sit on the title baseline (journal style)
 
-fig = plt.figure(figsize=(7.25, 6.4))
-gs = fig.add_gridspec(2, 2, height_ratios=[1.2, 1.0], width_ratios=[1.45, 1.0], hspace=0.28, wspace=0.22)
+
+def title(ax, text, letter):
+    ax.set_title(text, fontsize=S.TITLE, loc='left', pad=TPAD, fontweight='bold')
+    ax.text(0, 1, letter, fontsize=S.LETTER, fontweight='bold', ha='right', va='baseline',
+            transform=offset_copy(ax.transAxes, fig=ax.figure, x=-4, y=TPAD, units='points'))
+
+
+fig = plt.figure(figsize=(S.WIDTH, 4.05))
+gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.0], wspace=0.22)
+
+# a: map
 ax = fig.add_subplot(gs[0, 0])
 area.plot(ax=ax, color='#f2f2f0', edgecolor='#9e9e9e', linewidth=S.LW_MIN)
 xmin, ymin, xmax, ymax = wg.total_bounds
 ax.set_xlim(xmin - 0.05, xmax + 0.05)
 ax.set_ylim(ymin - 0.04, ymax + 0.04)
-for name, (x, y) in {'Yolo': (-121.72, 38.62), 'Solano': (-121.80, 38.30),
+for name, (x, y) in {'Yolo': (-121.72, 38.62), 'Solano': (-121.80, 38.265),
                      'Suisun-Fairfield Valley': (-122.13, 38.17)}.items():
     if xmin - 0.05 < x < xmax + 0.05 and ymin - 0.04 < y < ymax + 0.04:
         ax.text(x, y, name, fontsize=S.SMALL, color='#6b6b6b', ha='center', style='italic', path_effects=HALO)
 late = ng[~ng.early]
 early = ng[ng.early]
-ax.scatter(late.dec_long_va, late.dec_lat_va, s=9, marker='s', facecolor='none', edgecolor=NWIS_LIGHT,
-           linewidths=S.LW_MIN, zorder=4)
-ax.scatter(early.dec_long_va, early.dec_lat_va, s=18, marker='s', facecolor='none', edgecolor=NWIS_C,
-           linewidths=S.LW_MIN, zorder=5)
-ax.scatter(w.lon, w.lat, s=13, color=RESTORED, linewidths=0, zorder=6)
-for well, lab, dx in (('8/1E-15B1', 'c', 6),):
-    p = w[w.well == well].iloc[0]
-    ax.scatter([p.lon], [p.lat], s=110, marker='*', color=STAR, edgecolor='black', linewidths=S.LW_MIN, zorder=9)
-    ax.annotate(f'{well} ({lab})', (p.lon, p.lat), xytext=(dx, 5), textcoords='offset points', fontsize=S.SMALL,
-                path_effects=HALO, zorder=10)
+ax.scatter(late.dec_long_va, late.dec_lat_va, s=10, marker='s', facecolor='none', edgecolor=NWIS_LIGHT,
+           linewidths=S.LW_MIN * 0.7, zorder=4)
+PT_ALPHA = 0.7   # same point transparency as Figure 2 (fig2_category_maps.py PT)
+ax.scatter(early.dec_long_va, early.dec_lat_va, s=22, marker='s', color=NWIS_C, alpha=PT_ALPHA, linewidths=0,
+           zorder=5)
+ax.scatter(w.lon, w.lat, s=14, color=RESTORED, alpha=PT_ALPHA, linewidths=0, zorder=6)
+p15 = w[w.well == '8/1E-15B1'].iloc[0]
+ax.scatter([p15.lon], [p15.lat], s=90, marker='*', color=STAR, edgecolor='black', linewidths=S.LW_MIN, zorder=9)
+ax.annotate('8/1E-15B1', (p15.lon, p15.lat), xytext=(6, 4), textcoords='offset points', fontsize=S.SMALL,
+            path_effects=HALO, zorder=10)
 ax.set_aspect(1 / np.cos(np.radians(38.4)))
 ax.set_xticks([])
 ax.set_yticks([])
-S.scalebar(ax, 10, 38.4, loc=(0.04, 0.90))   # journal: scale bar on maps (2026-11-19)
-ax.legend(handles=[Line2D([], [], marker='o', color=RESTORED, lw=0, ms=4,
+S.scalebar(ax, 10, 38.4, loc=(0.04, 0.92))
+ax.legend(handles=[Line2D([], [], marker='o', color=RESTORED, alpha=PT_ALPHA, lw=0, ms=4.5,
                           label=f'Restored wells, 1918-1952 ({len(w)})'),
-                   Line2D([], [], marker='s', mfc='none', mec=NWIS_C, mew=S.LW_MIN, lw=0, ms=4,
+                   Line2D([], [], marker='s', color=NWIS_C, alpha=PT_ALPHA, lw=0, ms=4.5,
                           label=f'NWIS wells, reading before 1950 ({len(early)})'),
-                   Line2D([], [], marker='s', mfc='none', mec=NWIS_LIGHT, lw=0, ms=3.5,
-                          label=f'NWIS wells, first reading 1950-1979 ({len(late)})'),
-                   Line2D([], [], marker='*', color=STAR, mec='black', lw=0, ms=8, label='Well in c')],
-          loc='lower right', fontsize=S.SMALL, frameon=True, framealpha=0.9, edgecolor='none')
-ax.set_title('Solano County basins (DWR Bulletin 118)', fontsize=S.TITLE, loc='left')
-ax.text(-0.02, 1.02, 'a', transform=ax.transAxes, fontsize=S.LETTER, fontweight='bold', ha='right')
+                   Line2D([], [], marker='s', mfc='none', mec=NWIS_LIGHT, lw=0, ms=4,
+                          label=f'NWIS wells, readings 1950-79 ({len(late)})'),
+                   Line2D([], [], marker='*', color=STAR, mec='black', lw=0, ms=8,
+                          label='Well 8/1E-15B1 (squares in b)')],
+          loc='upper left', bbox_to_anchor=(-0.02, -0.005), fontsize=S.SMALL, frameon=False, ncol=2,
+          columnspacing=0.5, handletextpad=0.2)
+title(ax, 'Solano County basins (DWR Bulletin 118)', 'a')
 
-# b: wells measured per decade
-axd = fig.add_subplot(gs[0, 1])
-d = dec.loc[1910:1970]
-x = np.arange(len(d))
-axd.bar(x - 0.2, d.restored_wells, 0.4, color=RESTORED, linewidth=0, label='Restored')
-axd.bar(x + 0.2, d.nwis_wells, 0.4, color=S.NWIS, linewidth=0, label='NWIS')
-for xi, (rv, nv) in enumerate(zip(d.restored_wells, d.nwis_wells)):
-    for off, v in ((-0.2, rv), (0.2, nv)):
-        if 0 < v < 40 or (v == 0 and off < 0 and xi < 5):
-            axd.text(xi + off, v + 3, f'{v}', ha='center', fontsize=S.SMALL)
-axd.set_xticks(x, [f'{i}s' for i in d.index], rotation=45, ha='right')
-axd.set_ylabel('Wells with water-level readings')
-axd.spines[['top', 'right']].set_visible(False)
-axd.grid(axis='y', color='#e6e6e6', lw=S.LW_MIN)
-axd.set_axisbelow(True)
-axd.legend(fontsize=S.SMALL, frameon=False, loc='upper left')
-axd.set_title('Wells measured per decade, same basins', fontsize=S.TITLE, loc='left')
-axd.text(-0.16, 1.02, 'b', transform=axd.transAxes, fontsize=S.LETTER, fontweight='bold')
-
-
-def hydro(ax, title):
-    ax.invert_yaxis()
-    ax.set_title(title, fontsize=S.TITLE, loc='left')
-    ax.spines[['top', 'right']].set_visible(False)
-    ax.grid(axis='y', color='#e6e6e6', lw=S.LW_MIN)
-
-
-# c: 15B1
-axb = fig.add_subplot(gs[1, 0])
+# b: the restored network (Annette, 2026-11-16, option 1). Putah-area wells of WSP 1464, static readings
+# 1931-1951; per well the annual mean, then per year the median and 25-75th percentile across wells measured
+# that year (well set changes between years: UC Davis network 1931-42, USGS network 1948-51). NWIS: wells
+# inside the Putah-area well hull (+2 km) with readings 1931-1951.
 nw = fetch('383248121505501')
 nw['date'] = pd.to_datetime(nw.time.str[:10])
-nw = nw[nw.qualifier.astype(str).str.contains('Static')].sort_values('date')
-r15 = rd[(rd.well == '8/1E-15B1') & rd.static].sort_values('date').copy()
-r15['adj'] = r15.depth_ft + OFFSET
-shared = r15.date.isin(nw.date)
-axb.plot(nw.date, nw.value, '-', color=S.NWIS, lw=S.LW_MIN, alpha=0.8, zorder=2)
-axb.scatter(nw.date, nw.value, s=5, color=S.NWIS, zorder=3, label=f'NWIS ({len(nw)})')
-axb.scatter(r15.date[~shared], r15.adj[~shared], s=9, color=RESTORED, linewidths=0,
-            zorder=4, label=f'Restored, not in NWIS ({(~shared).sum()})')
-axb.scatter(r15.date[shared], r15.adj[shared], s=16, facecolor='none', edgecolor=BOTH, linewidths=S.LW_MIN,
-            zorder=4, label=f'Restored, also in NWIS ({shared.sum()})')
-hydro(axb, '8/1E-15B1, west of Davis (NWIS 383248121505501)')
-axb.set_ylabel('Depth to water (ft below land surface)')
-axb.legend(fontsize=S.SMALL, frameon=False, loc='lower left')
-axb.text(-0.02, 1.02, 'c', transform=axb.transAxes, fontsize=S.LETTER, fontweight='bold', ha='right')
-
-# d: the restored network around 15B1 (Annette, 2026-11-16, option 1). Putah-area wells of WSP 1464,
-# static readings 1931-1951; per well the annual mean, then per year the median and 25-75th percentile
-# across wells measured that year (well set changes between years: UC Davis network 1931-42, USGS
-# network 1948-51). NWIS: wells inside the Putah-area well hull (+2 km) with readings 1931-1951.
+nw = nw[nw.qualifier.astype(str).str.contains('Static')]
+nw15 = nw[nw.date.dt.year.between(1931, 1951)].groupby(nw.date.dt.year).value.mean()
 put = w[w.area == 'Putah area']
 pn = rd[rd.well.isin(put.well) & rd.static & rd.year.between(1931, 1951)]
 ann = pn.groupby(['well', 'year']).depth_ft.mean().reset_index()
@@ -177,40 +154,49 @@ nin = set(n.site_no[n3310.within(hull).values])
 nyp = pd.read_csv(A / 'nwis_sites/nwis_years_gw.csv', dtype={'site_no': str})
 nyp = nyp[nyp.site_no.isin(nin) & nyp.year.between(1931, 1951)]
 nwells = nyp.groupby('year').site_no.nunique().reindex(range(1931, 1952), fill_value=0)
-nw15 = nw[nw.date.dt.year.between(1931, 1951)].groupby(nw.date.dt.year).value.mean()
 
-sub = gs[1, 1].subgridspec(2, 1, height_ratios=[3.2, 1.0], hspace=0.08)
+sub = gs[0, 1].subgridspec(2, 1, height_ratios=[3.0, 1.0], hspace=0.1)
 axc = fig.add_subplot(sub[0])
-ok = yr.n >= 10                                          # years with few wells (1945-47: 3-8) not summarised
-yy = yr[ok]
+yy = yr[yr.n >= 10]                                       # years with few wells (1945-47: 3-8) not summarised
 for seg in (yy.loc[:1942], yy.loc[1948:]):
     axc.fill_between(seg.index, seg.q1, seg.q3, color=RESTORED, alpha=0.25, lw=0)
     axc.plot(seg.index, seg.med, '-o', color=RESTORED, ms=2.5, lw=1.0)
 axc.plot(nw15.index, nw15.values, 's', color=NWIS_C, ms=3, zorder=5)
-hydro(axc, 'Putah area network, 1931-1951')
+axc.invert_yaxis()
+axc.spines[['top', 'right']].set_visible(False)
+axc.grid(axis='y', color=S.GRID, lw=S.LW_MIN)
 axc.set_xlim(1930.3, 1951.7)
 axc.tick_params(labelbottom=False)
+axc.set_ylabel('Depth to water (ft below land surface)')
 axc.legend(handles=[Line2D([], [], color=RESTORED, marker='o', ms=2.5, lw=1.0,
                            label=f'Restored wells: median ({pn.well.nunique()} wells)'),
                     plt.Rectangle((0, 0), 1, 1, color=RESTORED, alpha=0.25, label='Restored: 25th-75th percentile'),
                     Line2D([], [], color=NWIS_C, marker='s', ms=3, lw=0, label='NWIS: 8/1E-15B1 (annual mean)')],
            fontsize=S.SMALL, frameon=False, loc='lower left')
-axc.text(-0.16, 1.02, 'd', transform=axc.transAxes, fontsize=S.LETTER, fontweight='bold')
+title(axc, 'Putah area network, 1931-1951', 'b')
 
 axn = fig.add_subplot(sub[1], sharex=axc)
 x = np.arange(1931, 1952)
-axn.bar(x - 0.2, yr.n.fillna(0), 0.4, color=RESTORED, lw=0)
-axn.bar(x + 0.2, nwells.values, 0.4, color=S.NWIS, lw=0)
-axn.set_ylabel('Wells', fontsize=S.BODY)
+axn.bar(x - 0.2, yr.n.fillna(0), 0.4, color=RESTORED, lw=0, label='Restored')
+axn.bar(x + 0.2, nwells.values, 0.4, color=S.NWIS, lw=0, label='NWIS')
+axn.set_ylabel('Wells measured')
 axn.spines[['top', 'right']].set_visible(False)
 axn.set_xticks(range(1932, 1952, 4))
-axn.tick_params(labelsize=S.BODY)
+axn.legend(fontsize=S.SMALL, frameon=False, loc='upper center', ncol=2, bbox_to_anchor=(0.45, 1.12),
+           handlelength=1.2, columnspacing=1.0)
 print('Putah network per year:', yr.n.fillna(0).astype(int).to_dict())
 print('NWIS wells per year:', nwells.to_dict())
 
-fig.subplots_adjust(left=0.07, right=0.98, top=0.96, bottom=0.06)
+fig.subplots_adjust(left=0.035, right=0.98, top=0.94, bottom=0.135)
+# the map keeps its aspect, so its box is shorter than the gridspec cell: match panel b to the map's box
+fig.canvas.draw()
+m = ax.get_position()
+gap, top_h = 0.035, 0.76
+h = m.height - gap
+for a_, y0, hh in ((axc, m.y0 + gap + h * (1 - top_h), h * top_h), (axn, m.y0, h * (1 - top_h))):
+    pos = a_.get_position()
+    a_.set_position([pos.x0, y0, pos.width, hh])
 for ext in ('png', 'pdf'):
-    fig.savefig(FIG / f'fig5_solano.{ext}', dpi=400)
-print('saved', FIG / 'fig5_solano.png')
-print(f'15B1: NWIS static {len(nw)}, restored static {len(r15)} (not in NWIS {(~shared).sum()}); '
-      f'NWIS early {len(early)} late {len(late)}')
+    fig.savefig(FIG / f'{NAME}.{ext}', dpi=400)
+print('saved', FIG / f'{NAME}.png')
+print(f'NWIS early {len(early)} late {len(late)}; Putah wells plotted {pn.well.nunique()}')

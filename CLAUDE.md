@@ -2277,4 +2277,52 @@ Figures 1-4 regenerated and looked at (no layout problems). Figure 4: 92 restore
    manual_review/earliest_records_review.csv (validation/earliest_review_to_actions.py) and rerun from 00_data_prep.
 2. Annette: look at the 15 kept no-CSV tables (new_tables_no_csv/).
 3. Update counts in docs/user_guide.md, catalog_key.txt, metadata_key.txt; manuscript numbers.
-4. Nothing committed yet today (ask Annette what to include).
+4. (Committed 2026-11-25 as a5868c4.)
+
+## Session Log — November 28, 2026 (RESUME HERE)
+- **15 kept no-CSV tables (new_tables_no_csv/): Annette checked, fine as they are.**
+- **Stats compendium (#4)** `code/02_inventory/23_stats_compendium.py` -> `data/analysis/stats_compendium/`
+  (`stats_compendium.md` readable; `stats_compendium.csv` long format with source file per number;
+  `by_water_type_ca.csv`; `record_type_by_water_type_ca.csv`). Reads pipeline outputs only; run LAST.
+  Bases: collection/published (incl. tribal) · catalog (tribal out) · paper set = catalog, data pages,
+  California scope (Figure 1 rule). Paper set before today's re-run: 94,386 tables, 17,023,876 measurements,
+  593 docs; stream 84% of measurements, daily 80%. Accuracy: Anna's detection / digitization / metadata
+  numbers + location-method validation (incl. NWIS station number vs printed recomputed: 0.09 km, 98%,
+  n=12,298) + value-count checks. Section 9 lists superseded numbers (79%, 87%, +447 etc.).
+- **Public per-location file (#5)** `code/02_inventory/24_public_metadata.py` ->
+  `data/catalog/restored_metadata_per_location.csv` (git-ignored, 122 MB): Anna's fields (data_type ->
+  water_type_model, county/state -> county_printed/state_printed) + rebuilt fields (water_type, years,
+  latitude/longitude, coord_method, precision, nwis, b118, page_type, review_action) + doc fields + file paths.
+  Tribal rows removed (19,029). **Out-of-state rows kept and labeled (Annette, Nov 28):** located_state,
+  in_california_scope (= paper rule), out_of_state_basis (point/page). 200,781 rows; tables/pages/docs = catalog.
+  Key: metadata_key.txt Section 5. Per-page _metadata.csv for HydroShare = that page's rows (to confirm).
+- **Docs (#3):** user_guide.md, catalog_key.txt, metadata_key.txt counts -> 2026-11-24 build; 131-corrupted
+  text replaced (152 scan-read, 105 empty removed); guide §3 points to the per-location file.
+  Manuscript numbers: use stats_compendium.md (Claude does not write manuscript text).
+- **New-tables earliest-record grading (Annette, Nov 28):** 5 of 36 graded. 2561 p28, 3034 p52, 3927 p22
+  keep. 1147 p167: record-level fix well 476 1814 -> 1914-1915 (page misprint). Annette wrote 1913-1941,
+  but "Nov. 12, 1941" is also a page misprint (WSP 519, published 1924) -> table now 1913-1917; TELL ANNETTE.
+  2561 p29: her end year 1954 is IGNORED (Annette, Nov 28); no action (62 stations, model matches page). `earliest_review_to_actions.py` now also reads the
+  new sheet (PAGE2 / RECORDS2 / PENDING2) -> earliest_records_review.csv (64 rows).
+- **No full re-run for a few grades (Annette, Nov 28).** Only 00_data_prep was re-run (processed_metadata.parquet
+  now has the review). The 'keep' grades change no data; the one data change (1147 p167 t1, start 1814 -> 1913,
+  decade 1810 -> 1910; well 476 record 1914-1915) was patched in place, that line only, in the 4 table-level CSVs,
+  the catalog CSV and restored_metadata_per_location.csv (table is unlocated, so not in the GeoPackage, Figures 2-4
+  or the scope stats). Not refreshed: Figure 1 (its "Before 1850" bar still includes this table) and the
+  compendium. A later full re-run would reproduce the same values from earliest_records_review.csv.
+- **Figures folder reorganized (Annette, Nov 28):** manuscript/figures/ = final paper figures only (fig1 values, fig2 3-panel,
+  fig3, fig4 (no decade colouring), fig5, methods); supplement/ (fig1 rows + all-locations, fig3 0.5/2 km); archived/
+  (dam timeline, fig5_alt, 7-panel fig2, predam map, fig5 drafts in archived/fig5_drafts_2026-11-28/). Deleted:
+  fig4_santa_ynez_by_decade, santa_ynez_gibraltar_annual. Scripts write to these folders. Drafts for comparison go in
+  manuscript/figures/ (Annette prefers one folder), archived once a version is chosen.
+- **Figure 5 FINAL layout (Annette, Nov 28):** two panels side by side: a = map (old a), b = Putah-area network (old d),
+  ALL wells (101), static readings only, depths as printed, NO datum adjustment. Old b (per-decade bars) and c
+  (15B1 hydrograph) dropped. fig5_solano.py rewritten; --all-readings flag kept (draft).
+- **15B1 datum finding (Nov 28):** NWIS minus printed = +1.7 ft for 1931-1963 (56 dates), 0.0 for Jan 1964-Sep 1976 (46),
+  +2.2 for Oct 1976-1977 (12); printed sources WSP 1464, doc 2257 p64, docs 56363/56405/56792. Later books: "Lsd 85.0 ft,
+  previously reported 83.48"; NWIS site file 83.0. Cause not established (NWIS appears re-referenced in pieces).
+  data/analysis/gw_example/nwis_offset_15B1_by_period.csv. Only 15B1 of the report's wells overlaps NWIS by date
+  (nwis_offset_check*.csv). Caption must say the panel-b NWIS squares (as held in NWIS) are 1.7 ft deeper than the
+  report's datum for these years. Annette: do not adjust datums.
+- "UC" well aliases = University of California at Davis (WSP 1464 p. 518 intro; 15B1 heading p. 603).
+

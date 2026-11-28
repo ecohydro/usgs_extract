@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 A = ROOT / 'data/analysis'
 G = A / 'gw_example'
-FIG = ROOT / 'manuscript/figures'
+FIG = ROOT / 'manuscript/figures/archived'   # not used (Annette 2026-11-28)
 RESTORED, STAR = '#EE6677', '#FFD23F'
 WELL = '8/1W-36R1'
 plt.rcParams.update({'font.family': 'Arial', 'font.size': 7})

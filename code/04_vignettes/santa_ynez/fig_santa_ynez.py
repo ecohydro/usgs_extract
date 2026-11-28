@@ -158,4 +158,4 @@ def make_figure(by_decade, name):
 
 
 make_figure(by_decade=False, name='fig4_santa_ynez')
-make_figure(by_decade=True, name='fig4_santa_ynez_by_decade')   # alternative, not the paper figure
+# make_figure(by_decade=True, name='fig4_santa_ynez_by_decade')   # decade-coloured alternative: dropped (Annette 2026-11-28)

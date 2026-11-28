@@ -1,0 +1,214 @@
+section,item,value,source
+1 Volume,collection: metadata rows (one per location per table),"219,810",metadata_base.csv
+1 Volume,collection: tables,"106,214",metadata_base.csv
+1 Volume,collection: pages,"67,643",metadata_base.csv
+1 Volume,collection: documents,603,metadata_base.csv
+1 Volume,removed: tables with an empty Reducto table,105,data/analysis/manual_review/new_tables_no_csv/excluded_empty_tables.csv
+1 Volume,published: tables,"106,214",table_value_counts_summary.csv
+1 Volume,published: estimated measurements,"18,738,355",table_value_counts_summary.csv
+1 Volume,published: daily-grid tables,"35,719",table_value_counts_summary.csv
+1 Volume,catalog: tables,"102,371",table_value_counts_summary.csv
+1 Volume,catalog: estimated measurements,"18,124,445",table_value_counts_summary.csv
+1 Volume,catalog: daily-grid tables,"34,738",table_value_counts_summary.csv
+1 Volume,tribal withheld: tables,"3,843",table_value_counts_summary.csv
+1 Volume,tribal withheld: estimated measurements,"613,910",table_value_counts_summary.csv
+1 Volume,tribal withheld: daily-grid tables,981,table_value_counts_summary.csv
+1 Volume,catalog: documents,601,data/catalog/catalog_summary.csv
+1 Volume,catalog: pages,"65,135",data/catalog/catalog_summary.csv
+1 Volume,"catalog: tables on non-data pages (index, report list, narrative)",910,catalog + paper_filters
+1 Volume,paper set (California): tables,"94,386","catalog, Figure 1 rule"
+1 Volume,paper set (California): estimated measurements,"17,023,876","catalog, Figure 1 rule"
+1 Volume,paper set (California): pages,"59,920","catalog, Figure 1 rule"
+1 Volume,paper set (California): documents,593,"catalog, Figure 1 rule"
+1 Volume,"paper set: tables with no location, counted as California","13,951","catalog, Figure 1 rule"
+1 Volume,"catalog, data pages: tables outside California","7,075","catalog, Figure 1 rule"
+1 Volume,"Figure 1 total (California, 7 core types, dated, start before 1980): measurements","16,407,290","catalog, notebook 01 rule"
+1 Volume,Figure 1: tables,"85,963","catalog, notebook 01 rule"
+2 By water type (paper set),Stream Discharge: tables / measurements (share),"72,430 / 14,311,475 (84.1%)",by_water_type_ca.csv
+2 By water type (paper set),Irrigation: tables / measurements (share),"4,597 / 943,300 (5.5%)",by_water_type_ca.csv
+2 By water type (paper set),Reservoir: tables / measurements (share),"3,905 / 714,135 (4.2%)",by_water_type_ca.csv
+2 By water type (paper set),Groundwater: tables / measurements (share),"8,129 / 575,572 (3.4%)",by_water_type_ca.csv
+2 By water type (paper set),Not Water Related: tables / measurements (share),"3,207 / 271,786 (1.6%)",by_water_type_ca.csv
+2 By water type (paper set),Water Quality: tables / measurements (share),"826 / 85,001 (0.5%)",by_water_type_ca.csv
+2 By water type (paper set),Precipitation: tables / measurements (share),"417 / 60,344 (0.4%)",by_water_type_ca.csv
+2 By water type (paper set),Springs: tables / measurements (share),"802 / 56,322 (0.3%)",by_water_type_ca.csv
+2 By water type (paper set),Other: tables / measurements (share),"73 / 5,941 (0.0%)",by_water_type_ca.csv
+3 Record type (paper set),daily: tables / measurements,"42,773 / 13,648,379 (80.2%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),discrete: tables / measurements,"21,694 / 1,569,782 (9.2%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),monthly: tables / measurements,"14,309 / 991,188 (5.8%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),annual: tables / measurements,"8,757 / 289,839 (1.7%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),not given: tables / measurements,"3,314 / 279,807 (1.6%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),no_time_series: tables / measurements,"3,539 / 244,881 (1.4%)",record_type_by_water_type_ca.csv
+4 Temporal and spatial scope vs NWIS,Stream Discharge: earliest restored record (reviewed),"1,861",scope_extension_stats.csv
+4 Temporal and spatial scope vs NWIS,Stream Discharge: earliest NWIS year with data (actual years),"1,854",scope_extension_stats.csv
+4 Temporal and spatial scope vs NWIS,"Stream Discharge: sites active before 1900, NWIS vs restored (no NWIS link)",26 vs 115 (73),scope_extension_stats.csv
+4 Temporal and spatial scope vs NWIS,"Stream Discharge: sites active before 1910, NWIS vs restored (no NWIS link)",109 vs 432 (299),scope_extension_stats.csv
+4 Temporal and spatial scope vs NWIS,"Stream Discharge: restored sites (B1, California, dated, precise/approx) / linked to NWIS","4,660 / 1,408",fig3_stats.csv
+4 Temporal and spatial scope vs NWIS,Stream Discharge: NWIS sites with a record beginning <= 1979,"2,094",fig3_stats.csv
+4 Temporal and spatial scope vs NWIS,Stream Discharge: HUC12 with NWIS / NWIS + restored-filled / NWIS only,"1,245 / 526 / 719",fig3_stats.csv
+4 Temporal and spatial scope vs NWIS,"Stream Discharge: HUC12 restored only (previously ungauged), gain","+506 (+40.6%) of 4,473 HUC12",fig3_stats.csv
+4 Temporal and spatial scope vs NWIS,Groundwater: earliest restored record (reviewed),"1,871",scope_extension_stats.csv
+4 Temporal and spatial scope vs NWIS,Groundwater: earliest NWIS year with data (actual years),"1,890",scope_extension_stats.csv
+4 Temporal and spatial scope vs NWIS,"Groundwater: sites active before 1900, NWIS vs restored (no NWIS link)",1 vs 7 (7),scope_extension_stats.csv
+4 Temporal and spatial scope vs NWIS,"Groundwater: sites active before 1910, NWIS vs restored (no NWIS link)",91 vs 63 (50),scope_extension_stats.csv
+4 Temporal and spatial scope vs NWIS,"Groundwater: restored sites (B1, California, dated, precise/approx) / linked to NWIS","4,124 / 2,451",fig3_stats.csv
+4 Temporal and spatial scope vs NWIS,Groundwater: NWIS sites with a record beginning <= 1979,"32,617",fig3_stats.csv
+4 Temporal and spatial scope vs NWIS,Groundwater: HUC12 with NWIS / NWIS + restored-filled / NWIS only,"1,466 / 217 / 1,249",fig3_stats.csv
+4 Temporal and spatial scope vs NWIS,"Groundwater: HUC12 restored only (previously ungauged), gain","+123 (+8.4%) of 4,473 HUC12",fig3_stats.csv
+4 Temporal and spatial scope vs NWIS,"sensitivity, site tolerance 0.5 km: HUC12 restored only stream / GW",+511 / +123,fig3_stats_tol0.5km.csv
+4 Temporal and spatial scope vs NWIS,"sensitivity, site tolerance 2 km: HUC12 restored only stream / GW",+501 / +123,fig3_stats_tol2km.csv
+5 Site definitions,"Groundwater, definition A: sites (pre-1900 / pre-1940)","3,746 (7 / 658)",site_definitions/site_count_range.csv
+5 Site definitions,"Groundwater, definition B0.5: sites (pre-1900 / pre-1940)","4,131 (7 / 690)",site_definitions/site_count_range.csv
+5 Site definitions,"Groundwater, definition B1: sites (pre-1900 / pre-1940)","4,124 (7 / 690)",site_definitions/site_count_range.csv
+5 Site definitions,"Groundwater, definition B2: sites (pre-1900 / pre-1940)","4,122 (7 / 690)",site_definitions/site_count_range.csv
+5 Site definitions,"Groundwater, definition C: sites (pre-1900 / pre-1940)","4,121 (7 / 689)",site_definitions/site_count_range.csv
+5 Site definitions,"Stream Discharge, definition A: sites (pre-1900 / pre-1940)","6,315 (133 / 2405)",site_definitions/site_count_range.csv
+5 Site definitions,"Stream Discharge, definition B0.5: sites (pre-1900 / pre-1940)","4,852 (119 / 2041)",site_definitions/site_count_range.csv
+5 Site definitions,"Stream Discharge, definition B1: sites (pre-1900 / pre-1940)","4,660 (118 / 1972)",site_definitions/site_count_range.csv
+5 Site definitions,"Stream Discharge, definition B2: sites (pre-1900 / pre-1940)","4,522 (117 / 1912)",site_definitions/site_count_range.csv
+5 Site definitions,"Stream Discharge, definition C: sites (pre-1900 / pre-1940)","4,475 (117 / 1910)",site_definitions/site_count_range.csv
+6 Locations,"metadata rows, class precise","114,033 (51.9%)",location_validation/locations.csv
+6 Locations,"metadata rows, class unlocated","74,454 (33.9%)",location_validation/locations.csv
+6 Locations,"metadata rows, class approximate","27,909 (12.7%)",location_validation/locations.csv
+6 Locations,"metadata rows, class basin","1,821 (0.8%)",location_validation/locations.csv
+6 Locations,"metadata rows, class conflict","1,593 (0.7%)",location_validation/locations.csv
+6 Locations,"metadata rows, evidence scope page","141,163",location_validation/locations.csv
+6 Locations,"metadata rows, evidence scope document","4,193",location_validation/locations.csv
+6 Locations,catalog tables: precise,"78,096",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: approximate,"7,643",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: basin,185,data/catalog/catalog_summary.csv
+6 Locations,catalog tables: conflict,611,data/catalog/catalog_summary.csv
+6 Locations,catalog tables: unlocated,"15,836",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: location_ambiguous,"2,847",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: in California,"80,294",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: outside California,"5,357",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: with county,"85,595",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: with huc8,"81,909",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: with huc12,"74,383",data/catalog/catalog_summary.csv
+6 Locations,catalog tables: with b118 basin,"35,088",data/catalog/catalog_summary.csv
+6 Locations,groundwater metadata rows: precise / approximate / basin / unlocated,21% / 15% / 3% / 61%,locations.csv
+7a Accuracy: table detection,recall at threshold 0.8,"85.3% (81.5% to 88.5%); 2,791 of 3,272 pages, 139 reports",evaluation/detection/recall_curve.csv
+7a Accuracy: table detection,recall at threshold 0.75,"87.5% (84.0% to 90.7%); 2,863 of 3,272 pages, 139 reports",evaluation/detection/recall_curve.csv
+7a Accuracy: table detection,false alarms among flagged pages at 0.8,11.0% (9.3% to 13.0%),evaluation/detection/false_alarm_estimate.csv
+7a Accuracy: table detection,false alarms among flagged pages at 0.75,11.9% (10.3% to 13.9%),evaluation/detection/false_alarm_estimate.csv
+7a Accuracy: table detection,pages scanned / flagged for digitization,"104,729 / 74,492 (71%)",evaluation/detection/corpus_counts.csv
+7a Accuracy: table detection,reports scanned,629,evaluation/detection/corpus_counts.csv
+7b Accuracy: digitization (numbers right and under the right row and column),paddle_raw,1.2% (0.4% to 2.3%),evaluation/digitization/summary/overall.csv
+7b Accuracy: digitization (numbers right and under the right row and column),reducto_csv,86.9% (80.7% to 92.9%),evaluation/digitization/summary/overall.csv
+7b Accuracy: digitization (numbers right and under the right row and column),reducto_raw,96.1% (93.5% to 98.3%),evaluation/digitization/summary/overall.csv
+7b Accuracy: digitization (numbers right and under the right row and column),test material,"20 hand-typed pages, 32 tables, 4,696 numbers (see 03_digitization/evaluation/README.md)",03_digitization/evaluation/README.md
+7c Accuracy: metadata (200-table test set),n_locations,98.0% (95.5% to 99.6%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),location,92.0% (87.5% to 95.9%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),location_type,94.0% (90.0% to 97.2%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),water_source,91.0% (86.3% to 94.8%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),data_type,96.1% (92.7% to 98.5%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),date_start,83.3% (76.0% to 90.0%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),date_end,84.4% (77.0% to 91.1%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),temporal_resolution,95.2% (91.1% to 98.4%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),variables,92.1% (88.0% to 95.5%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),construction_date,80.6% (53.3% to 100.0%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),date_start_year,87.3% (80.9% to 93.3%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),date_end_year,95.9% (92.2% to 98.6%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),variables_overlap,97.6% (95.1% to 99.3%),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),mean of 8 columns,91.0% (88.2% to 93.4%),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",n_locations,90.0% (rows where the page gives it: 50),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",location,61.3% (rows where the page gives it: 101),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",location_type,74.5% (rows where the page gives it: 101),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",water_source,62.6% (rows where the page gives it: 74),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",data_type,82.8% (rows where the page gives it: 104),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",date_start,67.4% (rows where the page gives it: 66),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",date_end,64.0% (rows where the page gives it: 66),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",temporal_resolution,83.0% (rows where the page gives it: 101),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",variables,58.7% (rows where the page gives it: 101),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",construction_date,80.6% (rows where the page gives it: 19),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",date_start_year,70.3% (rows where the page gives it: 66),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",date_end_year,76.2% (rows where the page gives it: 66),evaluation/metadata/paper_numbers.csv
+"7d Accuracy: metadata, groundwater group",variables_overlap,88.1% (rows where the page gives it: 101),evaluation/metadata/paper_numbers.csv
+7c Accuracy: metadata (200-table test set),superseded: Phi-4 overall accuracy (dissertation),87% (not recomputed; Phi-4 no longer used),Hilton_Dissertation_USGSDig.docx; test_set_cat_grades.xlsx
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),NWIS station number on page,"median 0.09 km; 98% <= 5 km (n=12,298)",tier3a_nwis_station.csv x tier1_printed.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),NWIS station name on page (cluster),"median 2.39 km; 96% <= 5 km (n=1,604)",tier3c_nwis_name_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),NWIS station name on page (exact),"median 0.10 km; 98% <= 5 km (n=28,804)",tier3c_nwis_name_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),NWIS station name on page (unique),"median 0.09 km; 99% <= 5 km (n=3,221)",tier3c_nwis_name_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),NWIS station name on page (all),"median 0.10 km; 98% <= 5 km (n=33,629)",tier3c_nwis_name_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),PLSS section,"median 0.71 km; 98% <= 5 km (n=20,763)",trs_lookup_summary.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),PLSS township,"median 4.08 km; 74% <= 5 km (n=2,402)",trs_lookup_summary.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),state well number: section centroid vs NWIS well (directions as printed),median 0.76 km; 99% <= 2 km (n=914),tier2b_well_numbers_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),well-number location vs printed (nwis_well),median 0.09 km; 95% <= 2 km (n=99),tier2b_well_numbers_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),well-number location vs printed (plss_wellno),median 0.78 km; 91% <= 2 km (n=33),tier2b_well_numbers_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),well-number location vs printed (wellno_group),median 102.81 km; 0% <= 2 km (n=1),tier2b_well_numbers_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS qualifier_near,"median 6.1 km; 39% <= 5 km (n=24,961)",tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS qualifier_at,"median 1.1 km; 91% <= 5 km (n=6,196)",tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS feature_dam,"median 0.8 km; 94% <= 5 km (n=1,295)",tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS feature_lake,median 2.9 km; 68% <= 5 km (n=873),tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS feature_spring,median 4.8 km; 54% <= 5 km (n=603),tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS qualifier_below,median 3.7 km; 74% <= 5 km (n=401),tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS feature_reservoir,median 1.6 km; 97% <= 5 km (n=376),tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS qualifier_above,median 8.2 km; 38% <= 5 km (n=260),tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),GNIS place,median 15.6 km; 13% <= 5 km (n=91),tier3b_gnis_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),b118_basin: precise groundwater points inside the named polygon (+2 km),"94% (n=1,549)",tier5_b118_validation.csv
+7e Accuracy: location methods (vs coordinates printed on the same page unless noted),b118_subbasin: precise groundwater points inside the named polygon (+2 km),67% (n=70),tier5_b118_validation.csv
+7f Accuracy: out-of-state location methods,nwis_station,median 0.1 km; 97% <= 5 km (n=176),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_feature_dam,median 0.8 km; 91% <= 5 km (n=111),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_feature_lake,median 19.4 km; 27% <= 5 km (n=137),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_feature_reservoir,median 2.1 km; 62% <= 5 km (n=26),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_feature_spring,median 6.9 km; 44% <= 5 km (n=34),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_place,median 14.8 km; 0% <= 5 km (n=2),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_qualifier_above,median 9.9 km; 0% <= 5 km (n=7),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_qualifier_at,median 1.4 km; 95% <= 5 km (n=499),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_qualifier_below,median 32.2 km; 9% <= 5 km (n=69),tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis_qualifier_near,"median 9.8 km; 25% <= 5 km (n=1,530)",tier_oos_validation.csv
+7f Accuracy: out-of-state location methods,gnis (all),"median 6.6 km; 43% <= 5 km (n=2,415)",tier_oos_validation.csv
+7g Accuracy: measurement counts and quality flags,daily grids: values found / expected (calendar check),99.2%,table_value_counts_calendar.csv
+7g Accuracy: measurement counts and quality flags,daily grids: month columns exactly one value per day,74.8%,table_value_counts_calendar.csv
+7g Accuracy: measurement counts and quality flags,daily grids: tables within 2% of expected,66.3%,table_value_counts_calendar.csv
+7g Accuracy: measurement counts and quality flags,"hand check, non-daily tables (n=16): current count / hand count, median per table",1.04,value_counts/review/value_count_review_scored.csv x table_value_counts.csv
+7g Accuracy: measurement counts and quality flags,hand check (n=16): total current count / total hand count,1.23,value_counts/review/value_count_review_scored.csv x table_value_counts.csv
+7g Accuracy: measurement counts and quality flags,"catalog tables, digitization quality good","99,501",data/catalog/catalog_summary.csv
+7g Accuracy: measurement counts and quality flags,"catalog tables, digitization quality fair","2,490",data/catalog/catalog_summary.csv
+7g Accuracy: measurement counts and quality flags,"catalog tables, digitization quality poor",351,data/catalog/catalog_summary.csv
+7g Accuracy: measurement counts and quality flags,NWIS nearest_named link = station printed on the page,"18,941 of 20,193",data/catalog/catalog_summary.csv
+8 Out of state and tribal,published (all): tables,"106,214",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,published (all): measurements,"18,738,355",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,published (all): pages,"67,643",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,published (all): documents,603,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,California: tables,"97,898",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,California: measurements,"17,475,890",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,California: pages,"62,387",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,California: documents,602,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: tables,"8,316",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: measurements,"1,262,465",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: pages,"5,352",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: documents,209,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state, not tribal: tables","7,195",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state, not tribal: measurements","1,087,310",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state, not tribal: pages","4,617",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state, not tribal: documents",204,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state, tribal (withheld): tables","1,121",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state, tribal (withheld): measurements","175,155",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state, tribal (withheld): pages",735,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state, tribal (withheld): documents",124,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"California, tribal (withheld): tables","2,722",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"California, tribal (withheld): measurements","438,755",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"California, tribal (withheld): pages","1,796",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"California, tribal (withheld): documents",222,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: pages with only out-of-state tables,"5,256",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: share of published measurements,0.0674,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: tables located by a point,"6,537",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,"out of state: tables unlocated, page names only other states","1,779",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: year range (table dates),1838-1978,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,tribal: pages withheld,"2,541",tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: documents with a withheld page,236,tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: tribal areas (federally recognized),188,tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: tribal areas in California,98,tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: pages withheld by text evidence only (no located point),118,tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: published tables on withheld pages,"3,843",tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: published measurements on withheld pages,"613,910",tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: share of published measurements,3.3%,tribal_lands/tribal_withheld_stats.csv
+9 Superseded numbers (do not quote; kept so old drafts can be spotted),Phi-4 metadata accuracy (dissertation),87% -> replaced by 91% mean of 8 fields (7c),CLAUDE.md work logs
+9 Superseded numbers (do not quote; kept so old drafts can be spotted),Table detection recall (dissertation),79% -> replaced by 85.3% at 0.8 (7a),CLAUDE.md work logs
+9 Superseded numbers (do not quote; kept so old drafts can be spotted),Reducto accuracy on 13 tables (dissertation),100% -> replaced by 96.1% raw / 86.9% CSV (7b),CLAUDE.md work logs
+9 Superseded numbers (do not quote; kept so old drafts can be spotted),Phi-4-era date parser checks,25/30 and 46/64 -> dates now from the new metadata (7c start/end year),CLAUDE.md work logs
+9 Superseded numbers (do not quote; kept so old drafts can be spotted),Phi-4-era record-type check,59/65 -> replaced by temporal_resolution 95.2% (7c),CLAUDE.md work logs
+9 Superseded numbers (do not quote; kept so old drafts can be spotted),"Previously ungauged HUC12, Nov 18-19","stream +447 (+36%), GW +116/117 -> see section 4",CLAUDE.md work logs
+9 Superseded numbers (do not quote; kept so old drafts can be spotted),"""+29 yr, 1862 vs NWIS 1891""",wrong: NWIS has stream data back to 1854 -> use sites active before 1900/1910 (section 4),CLAUDE.md work logs
+9 Superseded numbers (do not quote; kept so old drafts can be spotted),"Tribal sentence, Nov 3 / Nov 13","64,386 / 78,826 rows, 110 / 112 areas -> see section 8",CLAUDE.md work logs

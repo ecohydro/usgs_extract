@@ -44,7 +44,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[3]
 spatial = root / 'data/analysis/spatial'
-figures_path = root / 'manuscript/figures'
+figures_path = root / 'manuscript/figures/archived'   # not used in the paper (2026-11-28)
 
 NWIS_COLOR     = '#4477AA'
 RESTORED_COLOR = '#EE6677'

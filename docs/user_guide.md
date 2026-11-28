@@ -1,9 +1,9 @@
 # Restored Historical California Water Data (1850s–1980) — User Guide
 
-> **DRAFT (updated 2026-11-19 for the new metadata).** Items marked **[TODO]** depend on
-> decisions or steps not yet finished (HydroShare packaging, citation, license, final
-> counts). Counts are from `data/catalog/restored_tables_catalog.csv` (2026-11-18 build)
-> and will be refreshed before release.
+> **DRAFT (updated 2026-11-28 for the complete metadata).** Items marked **[TODO]** depend on
+> decisions or steps not yet finished (HydroShare packaging, citation, license). Counts are
+> from `data/catalog/restored_tables_catalog.csv` (2026-11-24 build) and
+> `data/analysis/stats_compendium/stats_compendium.md`; refresh them before release.
 
 ## 1. What this dataset is
 
@@ -16,19 +16,19 @@ The published release contains:
 
 | | |
 |---|---|
-| Digitized tables | 97,321 |
-| Estimated measurements (§6.4) | about 17.5 million |
-| Source documents | 583 USGS reports |
-| Pages with tables | 61,421 |
-| Tables with a location | 82,864 (85%; precise, approximate or basin) |
-| Tables with dates | 89,509 (92%) |
-| Record type (§4.4) | daily 43,756 · discrete 22,274 · monthly 15,510 · annual 9,460 · no time series 3,331 · not given 2,990 |
+| Digitized tables | 102,371 |
+| Estimated measurements (§6.4) | about 18.1 million |
+| Source documents | 601 USGS reports |
+| Pages with tables | 65,135 |
+| Tables with a location | 85,924 (84%; precise, approximate or basin) |
+| Tables with dates | 92,729 (91%) |
+| Record type (§4.4) | daily 44,983 · discrete 23,281 · monthly 16,151 · annual 9,888 · no time series 3,638 · not given 4,430 |
 
-Water types (by table): Stream Discharge (about 77%), Groundwater, Irrigation, Reservoir,
+Water types (by table): Stream Discharge (about 76%), Groundwater, Irrigation, Reservoir,
 Water Quality, Springs, Precipitation, Not Water Related, and Other.
 
 Most data describe California, but some reports include sites in neighboring and other
-states. These are included and labeled (§4.3).
+states (about 7% of measurements). These are included and labeled (§4.3).
 
 **Citation:** [TODO: dataset DOI and paper citation — Hilton et al., "Over a century of
 California water data restored by machine learning."]
@@ -49,13 +49,14 @@ Full methods are in the paper. In brief:
    for every table and every site (location) in it: the location evidence as printed,
    the water source, the water type, the first and last measurement dates, the record
    type and the variables recorded. On a 200-table test set the eight graded fields were
-   right 91% of the time on average (83–96% by field).
+   right 91% of the time on average (83–96% by field). A few tables the model could not
+   read from the page text (152) were read from the page images instead.
 5. **Checked and rebuilt fields.** Locations were rebuilt from evidence printed on each
    page (coordinates, station and well numbers, township/range, named places), dates were
    checked against the report's publication year, and water types were completed and
    reviewed (§5).
-6. **Screening.** Tables whose metadata answer was corrupted (131 tables) and pages on
-   federally recognized tribal lands (§7) are not included.
+6. **Screening.** Tables whose digitized table is empty (105) and pages on federally
+   recognized tribal lands (§7) are not included.
 
 The table values themselves were **not** cleaned or corrected. Each CSV is the
 digitizer's reading of the printed table.
@@ -72,7 +73,7 @@ water type, split into county folders. Inside, each page has its own folder:
     {doc_id}_page_{N}.json           full Reducto output for the page (all text and tables)
     {doc_id}_page_{N}_table1.csv     digitized table 1
     {doc_id}_page_{N}_table2.csv     digitized table 2 (when a page has several tables)
-    {doc_id}_page_{N}_metadata.csv   page metadata [TODO: content to be decided]
+    {doc_id}_page_{N}_metadata.csv   the page's rows of the per-location metadata file [TODO: confirm]
 ```
 
 - `doc_id` is the USGS Publications Warehouse publication ID. The report itself can be
@@ -88,11 +89,14 @@ water type, split into county folders. Inside, each page has its own folder:
 | `restored_tables_catalog.csv` | One row per table: report, water type, dates, location, search keys, quality flags, and paths to the table, page image and JSON |
 | `restored_tables_catalog.gpkg` | The same, for located tables only, as a GIS layer (layer `tables`, WGS84 / EPSG:4326) |
 | `catalog_key.txt` | Description of every catalog column |
-| [TODO] per-location metadata file, `metadata_key.txt` | One row per site per table: the language-model fields as printed plus the rebuilt location, water type and dates |
+| `restored_metadata_per_location.csv` | One row per site (location) per table: the language-model fields as read from the page, plus the rebuilt location, water type, dates and California label |
+| `metadata_key.txt` (Section 5) | Description of every column of the per-location file |
 
-> **Use the catalog for searching.** It holds the checked and rebuilt locations and
-> dates. [TODO: decide the content of the public per-location metadata file and of the
-> per-page `_metadata.csv` files.]
+> **Use the catalog for searching** (one row per table). Use the per-location file when a
+> table holds several sites and you need each site's own location: the catalog gives a
+> table one point. In both files the rebuilt columns (`water_type`, `year_start`,
+> `latitude`, ...) are the ones to use; the model's own readings are kept for reference
+> (`water_type_model`, `date_start`, `coordinates`, `county_printed`, `state_printed`, ...).
 
 ## 4. Finding data
 
@@ -136,8 +140,11 @@ to the modern record. `nwis_match` says how the match was made:
   report.
 - `table_caption` — the table's printed title, when the digitizer found it. Often the
   quickest way to see what a table holds.
-- Out-of-state data: filter `in_california == False`. Tables with no location have both
-  `state` and `in_california` blank.
+- Out-of-state data: in the catalog filter `in_california == False` (tables with a point;
+  tables with no location have both `state` and `in_california` blank). The per-location
+  file also has `in_california_scope`, which labels unlocated rows too: False when the page
+  names only other states (`out_of_state_basis` = `point` or `page`). This is the rule used
+  for the paper's California figures.
 
 ### 4.4 By record type and variable
 
@@ -195,12 +202,12 @@ printed on the same pages:
 | `nwis_name` | NWIS station name, no number | 0.1 km | 98% | precise |
 | `nwis_name_cluster` | Station name matching several gauges within 5 km (centroid) | 2.4 km | 96% | precise |
 | `plss_section` | Township, range and section (Public Land Survey) | 0.7 km | 98% | precise |
-| `plss_wellno` | California state well number (e.g. 10S/6E-23B1) | about 0.75 km (vs NWIS wells) | — | precise |
-| `gnis_*` "at" a place, dam, reservoir | Named place (USGS GNIS) | 0.8–1.6 km | 91–96% | precise |
+| `plss_wellno` | California state well number (e.g. 10S/6E-23B1) | 0.8 km (vs NWIS wells) | 99% within 2 km | precise |
+| `gnis_*` "at" a place, dam, reservoir | Named place (USGS GNIS) | 0.8–1.6 km | 91–97% | precise |
 | `plss_township` | Township and range only | 4.1 km | 74% | approximate |
 | `wellno_group` | Several wells on one row, all within 5 km | up to 5 km | — | approximate |
-| `gnis_*` "near", "below", "above", lake, spring | Named place | 2.9–8.2 km | 37–75% | approximate |
-| `b118_basin` / `b118_subbasin` | Groundwater basin named on the page | point inside the basin | 93% / 67% of located wells inside | basin |
+| `gnis_*` "near", "below", "above", lake, spring | Named place | 2.9–8.2 km | 38–74% | approximate |
+| `b118_basin` / `b118_subbasin` | Groundwater basin named on the page | point inside the basin | 94% / 67% of located wells inside | basin |
 
 How to use the classes:
 
@@ -208,19 +215,19 @@ How to use the classes:
 - **approximate** — county or HUC8 scale.
 - **basin** — basin-level summaries only. The point is a placeholder inside the basin
   polygon, not the site.
-- **conflict** (593 tables) — independent location methods disagree by more than 25 km,
+- **conflict** (611 tables) — independent location methods disagree by more than 25 km,
   or a named-place point lies more than 30 km from every NWIS gauge on the stream the page
   names. The coordinates are kept but should not be relied on.
-- **unlocated** — no usable location evidence on the page (13,864 tables). Many are
+- **unlocated** — no usable location evidence on the page (15,836 tables). Many are
   groundwater tables that identify wells only by local numbers or owner names.
 
 Other location columns:
 
 - `evidence_scope`: `page` (all evidence on the table's page; nearly all tables) or
-  `document` (947 tables: the meridian or direction letters of a township/well number
+  `document` (1,017 tables: the meridian or direction letters of a township/well number
   were settled from elsewhere in the same report). Drop `document` rows for a strictly
   same-page set.
-- `location_ambiguous = True` (2,233 tables): the table's sites are more than 5 km apart.
+- `location_ambiguous = True` (2,847 tables): the table's sites are more than 5 km apart.
   The point is the best-located of them.
 - A site is placed outside California when the page names another state for it (in the
   place name, e.g. a station name ending in ", Nev.", or in the metadata's `state` field).
@@ -266,10 +273,10 @@ Accuracy on the 200-table test set: start year right for 87% of key rows, end ye
 `digitization_quality` is a heuristic flag describing how cleanly the cells were read.
 It does not measure whether values are correct:
 
-- **poor** (305 tables): no data rows, more than 90% empty cells, or more than 5% of cells
+- **poor** (351 tables): no data rows, more than 90% empty cells, or more than 5% of cells
   with a letter read in place of a digit ("4,02C", "1O5").
-- **fair** (2,390): more than 1% such cells, or the table collapsed to one column.
-- **good** (94,612): everything else.
+- **fair** (2,490): more than 1% such cells, or the table collapsed to one column.
+- **good** (99,501): everything else.
 
 Old USGS typefaces print zero as a lone "o", for example on zero-flow days in daily
 tables. These cells are counted separately (`frac_letter_zero`) and not treated as errors.
@@ -295,19 +302,21 @@ Read them as 0.
    but there is no CSV.
 6. **Groundwater locations are the weakest.** Many well tables give only local well
    numbers or owner names, so about half of groundwater tables are unlocated or located
-   only to a basin.
+   only to a basin (61% of groundwater site rows have no location).
 7. **One point per table in the catalog.** A table listing many wells or stations gets one
    point (flagged by `location_ambiguous`). The per-location metadata and the page give the
    site-level detail.
-8. **Out-of-state data** are labeled but were not the focus of the location work.
+8. **Out-of-state data** (about 7,200 tables, 1.1 million measurements, mostly
+   neighbouring states) are labeled but were not the focus of the location work.
+   Named-place locations are less reliable there (§5.1).
 
 ## 7. Data not included: tribal lands
 
 To respect tribal data sovereignty, pages whose sites fall on federally recognized tribal
 lands (Census TIGER 2023 American Indian/Alaska Native areas), or that name a reservation
-or rancheria, are withheld from this release: 3,373 tables (about 555,000 estimated
-measurements, 3.1% of the published total) on 2,231 pages from 232 reports, covering 172
-federally recognized areas (91 in California). [TODO: confirm final counts before
+or rancheria, are withheld from this release: 3,843 tables (about 614,000 estimated
+measurements, 3.3% of the digitized total) on 2,541 pages from 236 reports, covering 188
+federally recognized areas (98 in California). [TODO: confirm final counts before
 release.] These data are being offered directly to the tribes.
 
 ## 8. Column reference
@@ -315,4 +324,4 @@ release.] These data are being offered directly to the tribes.
 See `catalog_key.txt` (catalog) and `metadata_key.txt` (metadata) for every column.
 
 [TODO before release: refresh counts, add citation/license/contact, finalize §3 to match
-the HydroShare layout and the public metadata file, and update §7 counts.]
+the HydroShare layout, and update §7 counts.]

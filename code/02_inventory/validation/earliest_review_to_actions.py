@@ -56,6 +56,56 @@ for loc, y in FLOOD.items():
                     "note: use 'date' column (year of the printed maximum, not the period of known floods)"))
 
 
+# ---- second sheet (2026-11-28): pages added by the complete metadata (Nov 24)
+SHEET2 = MR / 'earliest_records_new_tables/earliest_pages_review_new_tables.csv'
+REVIEWER2 = 'Annette Hilton 2026-11-28 (actions transcribed by Claude)'
+PAGE2 = {
+    2: ('keep', 'note: correct'),     # 2561 p28 precipitation, 1878
+    3: ('keep', 'note: correct'),     # 3034 p52 flood peaks, 1862
+    4: ('keep', 'note: correct'),     # 3927 p22 station index, 1874
+}
+PENDING2 = {
+    # 2561 p29: only corrected_year_end = 1954 given, no note. The table is 62 stations each with its own
+    # printed period of record (model years match the page; 1865 = Fort Klamath, Oreg., 1865-98), so a
+    # page-wide 1865-1954 would be wrong. Annette (2026-11-28): ignore that end year -> no action.
+    1,
+}
+RECORDS2 = [
+    # 1147 p167 (WSP 519, 1924; depth to water, Gilroy): Annette: 'both dates are wrong', 1913-1941.
+    # Page prints 'Sept. 15, 1814' for well 476 (misprint of 1914) -> fixed here. The 1941 she gave is
+    # also a misprint on the page ('Nov. 12, 1941', well 462, among 1914-15 dates; report published 1924),
+    # already dropped by the publication-year rule. Table range after the fix: 1913-1917.
+    (1147, 167, 'Groundwater', 1, 11, 'set_year', 1914, 1915,
+     "note: 'both dates are wrong'; page misprint Sept. 15, 1814 for 1914 (well 476; record runs to Feb. 1915)"),
+]
+
+
+def second_sheet():
+    s = pd.read_csv(SHEET2, dtype=str)
+    cols = ['verdict', 'new_water_type', 'corrected_year_start', 'corrected_year_end', 'note']
+    graded = s[s[cols].notna().any(axis=1)]
+    rows = []
+    for _, g in graded.iterrows():
+        no = int(g.review_no)
+        if no in PENDING2 or any(int(g.id) == r[0] and int(g.page_number) == r[1] for r in RECORDS2):
+            continue
+        if no not in PAGE2:
+            raise ValueError(f'new-tables review_no {no}: grade not mapped: {g[cols].to_dict()}')
+        act, why = PAGE2[no]
+        rows.append(dict(id=int(g.id), page_number=int(g.page_number), water_type=g.water_type,
+                         table_number=pd.NA, location_number=pd.NA, action=act, new_water_type=pd.NA,
+                         corrected_year_start=pd.NA, corrected_year_end=pd.NA,
+                         reviewer=REVIEWER2, note=why, review_no=f'new{no}'))
+    for d, pg, wt, t, loc, act, ys, ye, why in RECORDS2:
+        no = s.loc[(s.id.astype(int) == d) & (s.page_number.astype(int) == pg), 'review_no']
+        rows.append(dict(id=d, page_number=pg, water_type=wt, table_number=t, location_number=loc, action=act,
+                         new_water_type=pd.NA, corrected_year_start=ys, corrected_year_end=ye,
+                         reviewer=REVIEWER2, note=why, review_no=f'new{int(no.iat[0])}'))
+    print(f'new-tables sheet: {len(graded)} graded pages -> {len(rows)} review rows '
+          f'({len(PENDING2)} grade ignored)')
+    return rows
+
+
 def main():
     s = pd.read_csv(SHEET, dtype=str)
     graded = s[s['note'].notna() | s['verdict'].notna()].copy()
@@ -80,6 +130,7 @@ def main():
         rows.append(dict(id=d, page_number=pg, water_type=wt, table_number=t, location_number=loc, action=act,
                          new_water_type=pd.NA, corrected_year_start=ys, corrected_year_end=ye,
                          reviewer=REVIEWER, note=why, review_no=int(no.iat[0]) if len(no) else pd.NA))
+    rows += second_sheet()
     out = pd.DataFrame(rows)
     out.to_csv(OUT, index=False)
     print(f'{len(graded)} graded pages -> {len(out)} review rows -> {OUT}')

@@ -126,11 +126,11 @@ def titles(ax, i, name, nloc, nmeas):
             transform=offset_copy(ax.transAxes, fig=ax.figure, y=T_PAD, units='points'))
 
 
-def save(fig, name):
+def save(fig, name, folder=FIG):
     for ext in ('png', 'pdf'):
-        fig.savefig(FIG / f'{name}.{ext}', dpi=400)
+        fig.savefig(folder / f'{name}.{ext}', dpi=400)
     plt.close(fig)
-    print('saved', FIG / f'{name}.png')
+    print('saved', folder / f'{name}.png')
 
 
 # ---- 7 panels
@@ -142,7 +142,7 @@ for i, (ax, wt) in enumerate(zip(axes.flat, CATEGORY_ORDER)):
     titles(ax, i, wt, c.locations, c.est_measurements)
 axes.flat[7].set_axis_off()
 fig.subplots_adjust(left=0.01, right=0.99, top=0.90, bottom=0.01, wspace=0.05, hspace=0.32)
-save(fig, 'fig2_category_maps')
+save(fig, 'fig2_category_maps', FIG / 'archived')   # 7-panel version: not used (Annette 2026-11-28; 3-panel = Figure 2)
 
 # ---- 3 panels: stream | groundwater | all other categories (largest drawn first, so small on top)
 # Layout (Annette, 2026-11-15): water-type title larger than the counts line; panel letter on the

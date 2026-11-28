@@ -1,6 +1,7 @@
 restored_tables_catalog.csv / .gpkg — Column Descriptions
 ==========================================================
-(rewritten 2026-11-19 for the catalog built on the new per-location metadata)
+(rewritten 2026-11-19 for the catalog built on the new per-location metadata;
+ counts updated 2026-11-28 for the complete metadata, 2026-11-24 build)
 
 One row per digitized table (Reducto table CSV) in the published dataset.
 Built by code/02_inventory/18_build_catalog.py.
@@ -11,15 +12,19 @@ language model (Qwen3.6-27B) reading each page
 Locations, water types and dates are then checked and rebuilt by our own steps
 (described below). The earlier Phi-4 metadata is no longer used.
 
-Included: tables in table_level_metadata_published.csv (tables with a usable
-metadata answer; 131 tables whose answers were corrupted are excluded).
+Included: every digitized table (table_level_metadata_published.csv). Since
+2026-11-24 every table has metadata: pages first missed were read, and 152 tables the
+model could not read from the page text were read from the page images. 105 tables
+whose digitized table is empty are excluded.
 Excluded: pages on federally recognized tribal lands, withheld for tribal data
 sovereignty (code/02_inventory/12_tribal_lands_screen.py). Out-of-California
 tables are included and labeled (state, in_california).
 The GeoPackage (layer "tables", EPSG:4326) holds the located rows only.
 
-Size (2026-11-18 build): 97,321 tables, 61,421 pages, 583 documents,
-17,472,473 estimated measurements.
+Size (2026-11-24 build): 102,371 tables, 65,135 pages, 601 documents,
+18,124,445 estimated measurements.
+Per-site (per-location) version of the same metadata: restored_metadata_per_location.csv
+(column key: metadata_key.txt, Section 5).
 
 File paths are relative to the root of the digitized data (one folder per
 document, one subfolder per page).

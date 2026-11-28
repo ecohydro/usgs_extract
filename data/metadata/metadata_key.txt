@@ -1,10 +1,11 @@
 Metadata files — Column Descriptions
 ====================================
-(rewritten 2026-11-19 for the switch to the new per-location metadata)
+(rewritten 2026-11-19 for the switch to the new per-location metadata; updated 2026-11-28)
 
 Which file to use
   data/analysis/evaluation/metadata/full_run/metadata_per_location.csv
-      THE METADATA (Section 1). One row per location per table, 178,111 rows, from an
+      THE METADATA (Section 1). One row per location per table, 219,915 rows (every
+      digitized table since 2026-11-24; 105 empty tables are later dropped), from an
       open-weight language model (Qwen3.6-27B, prompt v5) reading each page
       (code/01_digitization/04_metadata_extraction/). Values are copied from the page as
       printed; location evidence that is not found on the page is dropped.
@@ -16,6 +17,10 @@ Which file to use
   data/catalog/restored_tables_catalog.csv
       One row per table, tribal pages removed; the file for data users
       (column key: catalog_key.txt).
+  data/catalog/restored_metadata_per_location.csv
+      PUBLIC per-location file (Section 5): Section 1 fields + the rebuilt fields,
+      tribal pages removed, out-of-state rows kept and labeled. For data users.
+      Built by code/02_inventory/24_public_metadata.py.
   data/metadata/main_metadata.csv
       The earlier Phi-4 page-level metadata. NO LONGER USED (Annette, 2026-11-18);
       kept for reference (Section 4) and for its USGS document fields (Section 3).
@@ -462,3 +467,74 @@ water_type
 keyterms
     Key terms and phrases identified by LLM Phi-4 as most relevant to the
     page content. Stored as a Python list string (e.g., "['well', 'depth']").
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 5 — restored_metadata_per_location.csv (public per-location file)
+Built by code/02_inventory/24_public_metadata.py (2026-11-28).
+One row per location (site) per table. 200,781 rows, 102,371 tables, 65,135 pages,
+601 documents (2026-11-24 build). Same tables as the catalog.
+Removed: pages withheld for tribal data sovereignty (19,029 rows).
+Kept and labeled: rows outside California (in_california_scope = False; 18,291 rows).
+USE the rebuilt columns (block 2); the model's readings (block 3) are kept for reference.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+--- 1. IDENTITY AND DOCUMENT ---
+doc_id, page_number, table_number, location_number
+    Row key. page_number = position in the scanned PDF (not the printed page number).
+    table_number = order of the table on the page (= the _table{N}.csv file number).
+    location_number = order of the site within the table, as read by the model.
+doc_title, year_published, usgs_url
+    The source report (USGS Publications Warehouse).
+page_type
+    data | station_index | index_contents | report_list (Section 2). Leave out
+    index_contents and report_list pages from analyses, station_index from analyses of
+    measurements.
+
+--- 2. REBUILT AND CHECKED FIELDS (use these) ---
+water_type
+    One of nine categories (Section 2, water_type_clean), reviewer corrections applied.
+water_type_source
+    model | page_type | reviewer | evaporation (Section 2).
+year_start, year_end, date_status, construction_year
+    Measurement years and check status; well construction year kept separately
+    (Section 2). Years outside 1800..publication year are dropped.
+latitude, longitude
+    Rebuilt location (Section 2, lat_combined / lon_combined; WGS84). Never a coordinate
+    guessed by a language model.
+coord_method, precision_km, precision_class, evidence_scope, location_check
+    How the location was found and how exact it is (Section 2; user_guide.md §5.1).
+    precision_class: precise | approximate | basin | conflict | blank (unlocated).
+nwis_site_no, nwis_match
+    NWIS site tied to this row and how (Section 2, nwis_site_source): number_on_page,
+    name_on_page, name_cluster, or a state well number matching an NWIS well.
+b118_basin
+    DWR Bulletin 118 basin/subbasin named on the page (groundwater rows; Section 2).
+review_action
+    Correction applied by a reviewer (keep / set_year / construction_year / ...), else blank.
+located_state
+    State (US Census) that the precise or approximate point lies in; blank when there is
+    no such point or the point is outside the US.
+in_california_scope
+    True / False. The rule used for the paper's California figures:
+    precise/approximate point -> True only if in California; basin point -> True;
+    no usable point -> True unless the page names only other states.
+out_of_state_basis
+    point (point outside California) | page (no point; page names only other states) |
+    blank (California scope).
+
+--- 3. THE MODEL'S READINGS (Section 1, as read from the page) ---
+n_locations_in_table, location, location_type, water_source, date_start, date_end,
+temporal_resolution, variables, construction_date, coordinates, well_number,
+station_number, station_name, township_range_section, place_name, basin_or_area,
+place_relation, evidence_place
+    As in Section 1.
+water_type_model
+    = Section 1 data_type (the model's water type before checks).
+county_printed, state_printed
+    = Section 1 county, state (as printed on the page; not a located county or state).
+
+--- 4. FILES ---
+table_csv, page_png, page_json
+    Paths to the table CSV, page image and full Reducto page output, relative to the
+    root of the digitized data (as in the catalog).
