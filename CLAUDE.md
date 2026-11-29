@@ -2337,3 +2337,15 @@ Figures 1-4 regenerated and looked at (no layout problems). Figure 4: 92 restore
 - Fig 5 panel b median = Option A (Annette Nov 28): 16 restored wells within 10 km measured in both 1931-42 and 1947-51. 21 merged-footnote digitizing errors dropped report-wide (value >100 ft and >3x the well's median, e.g. '4739.70' = fn 47 + 39.70). Remaining post-gap swings (1949-50 deep, 1951 shallow) = which of the 16 are read each year: shallow northern wells (9/1E-28P1/28P2/28Q1/31K1, 10-17 ft) vs deep southern ones (35-43 ft); 1950 has no northern wells. Proposed next: anomaly median (change from each well's 1931-42 mean).
 - Fig 5 panel b: median of nearby wells DROPPED (Annette Nov 28: wells of different depths/aquifers not comparable); SHOW_MEDIAN=False in fig5_solano.py. Panel b = 15B1 only (NWIS / restored not in NWIS / restored also in NWIS) + strip of wells measured per year within 10 km. Title 'Well 8/1E-15B1, 1929-1979'.
 - Fig 5 panel b alternatives (Nov 28, drafts in manuscript/figures/): fig5_solano_coverage (--panel-b coverage: well x year grid within 10 km of 15B1; 43 restored rows / 59 NWIS-only rows; well-years restored-only 323, both 28, NWIS-only 130) and fig5_solano_change (--panel-b change: change in depth 1931-42 -> 1948-51 at 32 restored wells with >=2 readings in each period; median +5.3 ft deeper, 27 deeper / 5 shallower, -7.6 to +15.2 ft; 9/1E-28P2 single-reading baseline removed). Default (no flag) = 15B1 hydrograph version. Awaiting Annette's choice; option 3 (small multiples) later.
+
+## RESUME HERE (after Nov 28, 2026)
+- **Figure 5 is undecided.** Current main fig5_solano = map + 15B1 full record (NWIS / restored not in NWIS /
+  restored also in NWIS) + strip of wells measured per year within 10 km. Annette feels 15B1 undersells the
+  gap filling. Drafts to choose from: fig5_solano_coverage (well x year grid, `--panel-b coverage`) and
+  fig5_solano_change (water-level change map, `--panel-b change`); option 3 (small multiples of restored
+  hydrographs) not built yet. Then rewrite the Figure 5 caption in manuscript/figure_captions.md.
+- Figure 4 caption: Annette's sentence says "open circles" but incomplete NWIS years are open squares now.
+- Open: 1849 precipitation pages (manual_review/precip_1849/) -- Sacramento Sept 1849 confirmed by Claude's read,
+  San Diego starts Jan 1850; not yet entered in the review file.
+- Remaining big items: HydroShare package (public per-location file is ready), user guide citation/license,
+  open-source code package.
