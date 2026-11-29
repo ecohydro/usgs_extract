@@ -11,10 +11,11 @@ Writes data/analysis/stats_compendium/
     stats_compendium.md               the same, readable
 
 Bases (say which one when quoting a number):
-    collection  every digitized table with metadata (data/analysis/metadata_base.csv)
-    published   = collection (all tables have metadata since 2026-11-24); includes tribal pages
-    catalog     published minus withheld tribal pages (data/catalog/restored_tables_catalog.csv)
-    paper set   catalog, data pages only, California scope (the Figure 1 rule; paper_filters / notebook 01)
+    all digitized   every digitized table with metadata, incl. withheld tribal pages (metadata_base.csv;
+                    the pipeline files still call this "published": table_level_metadata_published.csv)
+    release         all digitized minus withheld tribal pages = what is shared
+                    (data/catalog/restored_tables_catalog.csv; labelled "release (tribal pages removed)")
+    paper set       release, data pages only, California scope (the Figure 1 rule; paper_filters / notebook 01)
 """
 from pathlib import Path
 import sys
@@ -53,7 +54,7 @@ def kv(path, key_col=None, val_col=None):
 # ------------------------------------------------------------------ 1. Volume
 S = '1 Volume'
 base = pd.read_csv(A / 'metadata_base.csv', usecols=['id', 'page_number', 'table_number'], low_memory=False)
-add(S, 'collection: metadata rows (one per location per table)', len(base), 'metadata_base.csv')
+add(S, 'collection: metadata rows (one row for each location listed in a table; most tables list 1, some list up to 136)', len(base), 'metadata_base.csv')
 add(S, 'collection: tables', len(base.drop_duplicates(['id', 'page_number', 'table_number'])), 'metadata_base.csv')
 add(S, 'collection: pages', len(base.drop_duplicates(['id', 'page_number'])), 'metadata_base.csv')
 add(S, 'collection: documents', base.id.nunique(), 'metadata_base.csv')
@@ -100,6 +101,35 @@ f1 = ca[ca.water_type.isin(core) & ca.year_start.notna() & (ca.year_start < 1980
 add(S, 'Figure 1 total (California, 7 core types, dated, start before 1980): measurements',
     int(f1.n_measurements.sum()), 'catalog, notebook 01 rule')
 add(S, 'Figure 1: tables', len(f1), 'catalog, notebook 01 rule')
+
+# ------------------------------------------------------------------ short California summary (Annette 2026-11-28)
+# Paper set (California, release, data pages). Unique locations: distinct coordinates (5 decimals) of located
+# tables (precise / approximate / basin / conflict) whose point lies inside California (ca_poly), as Figure 2
+# but over ALL California tables (Figure 2 uses dated tables only, so its counts are a little lower).
+import geopandas as gpd  # noqa: E402
+_ca_poly = gpd.read_file(A / 'spatial/ca_shapefile/ca_poly.shp').to_crs('EPSG:4326')
+_loc = ca[ca.precision_class.isin(['precise', 'approximate', 'basin', 'conflict']) & ca.latitude.notna()].copy()
+_g = gpd.GeoDataFrame(_loc, geometry=gpd.points_from_xy(_loc.longitude, _loc.latitude), crs='EPSG:4326')
+_in = gpd.sjoin(_g[['geometry']], _ca_poly[['geometry']], how='left', predicate='within').index_right.notna()
+_loc = _loc[_in.groupby(level=0).any().reindex(_loc.index, fill_value=False).values]
+_loc['xy'] = _loc.latitude.round(5).astype(str) + ',' + _loc.longitude.round(5).astype(str)
+ORDER = ['Stream Discharge', 'Groundwater', 'Reservoir', 'Irrigation', 'Springs', 'Precipitation', 'Water Quality',
+         'Other', 'Not Water Related']
+summ = []
+for wt in ORDER:
+    t = ca[ca.water_type == wt]
+    summ.append({'water_type': wt, 'tables': len(t), 'documents': t.doc_id.nunique(),
+                 'est_measurements': int(t.n_measurements.sum()),
+                 'unique_locations': _loc[_loc.water_type == wt].xy.nunique()})
+summ = pd.DataFrame(summ)
+summ['pct_tables'] = (100 * summ.tables / summ.tables.sum()).round(1)
+summ['pct_measurements'] = (100 * summ.est_measurements / summ.est_measurements.sum()).round(1)
+tot = {'water_type': 'Total', 'tables': len(ca), 'documents': ca.doc_id.nunique(),
+       'est_measurements': int(ca.n_measurements.sum()), 'unique_locations': _loc.xy.nunique(),
+       'pct_tables': 100.0, 'pct_measurements': 100.0}
+summ = pd.concat([summ, pd.DataFrame([tot])], ignore_index=True)
+summ.to_csv(OUT / 'summary_ca.csv', index=False)
+print(summ.to_string(index=False))
 
 # ------------------------------------------------------------------ 2. By water type (paper set)
 S = '2 By water type (paper set)'
@@ -309,6 +339,16 @@ for item, val in [
 
 # ------------------------------------------------------------------ write
 df = pd.DataFrame(rows)
+# Base names (Annette 2026-11-28): "published" (old name: it includes the withheld tribal tables) -> "all digitized";
+# "catalog" -> "release (tribal pages removed)". File names (table_level_metadata_published.csv, catalog files) unchanged.
+RENAME = [('collection: ', 'all digitized: '), ('published (all): ', 'all digitized: '), ('published: ', 'all digitized: '),
+          ('catalog tables, ', 'release tables, '), ('catalog tables: ', 'release tables: '),
+          ('catalog, data pages: ', 'release, data pages: '), ('catalog: ', 'release (tribal pages removed): '),
+          ('share of published measurements', 'share of all digitized measurements'),
+          ('published tables on withheld pages', 'digitized tables on withheld pages'),
+          ('published measurements on withheld pages', 'digitized measurements on withheld pages')]
+for old, new in RENAME:
+    df['item'] = df['item'].str.replace(old, new, regex=False)
 def fmt(x):
     if isinstance(x, str):
         try:
@@ -327,10 +367,75 @@ md = ['# Stats compendium', '',
       f'Generated by `code/02_inventory/23_stats_compendium.py` from the pipeline outputs '
       f'({pd.Timestamp.now():%Y-%m-%d}). Re-run after any pipeline re-run. Source paths are relative to '
       '`data/analysis/` unless they start with `data/` or `code/`.', '',
-      'Bases: **collection/published** = every digitized table with metadata (incl. tribal pages); '
-      '**catalog** = published minus withheld tribal pages; **paper set** = catalog, data pages, '
+      'Bases: **all digitized** = every digitized table with metadata, incl. tables on pages withheld for '
+      'tribal data sovereignty (pipeline files still call this \"published\"); **release (tribal pages removed)** = '
+      'all digitized minus withheld tribal pages, i.e. what is shared (catalog, HydroShare, per-location file); '
+      '**paper set** = release, data pages, '
       'California scope (Figure 1 rule: located in CA, B118 basin, or unlocated on a page that does not '
-      'name only other states).', '']
+      'name only other states).', '',
+      '## California summary (paper set)', '',
+      '| Water type | Tables | % of tables | Documents | Est. measurements | % of measurements | Unique locations |',
+      '|---|---|---|---|---|---|---|']
+md += [f'| {"**Total**" if r.water_type == "Total" else r.water_type} | {r.tables:,} | {r.pct_tables:.1f}% | {r.documents:,} | '
+       f'{r.est_measurements:,} | {r.pct_measurements:.1f}% | {r.unique_locations:,} |' for r in summ.itertuples()]
+md += ['', 'Documents and unique locations do not add up to the totals: a report or a location can hold several '
+       'water types. Unique locations = distinct points of located tables inside California (as Figure 2, but '
+       'including undated tables). Not Water Related = tables the metadata model judged not to hold water data; '
+       'they stay in the release but are left out of Figures 1-2.', '']
+
+# ---- scope vs NWIS (Annette 2026-11-28): years, previously ungauged basins, decades added to NWIS basins
+def _yrs(wt):
+    r, n = int(sc.loc[wt, 'restored_earliest_yr']), int(sc.loc[wt, 'nwis_earliest_actual_yr'])
+    return r, n, (f'+{n - r}' if n > r else f'none (NWIS starts {r - n} yr earlier)')
+md += ['## California: extension beyond NWIS (stream discharge and groundwater)', '',
+       'NWIS sites = sites with a record beginning by 1979; restored sites = Figure 3 sites (1 km rule, dated, '
+       'precise/approximate locations). HUC12 = subwatershed (4,473 in California); HUC8 = subbasin (140).', '',
+       '| | Stream discharge | Groundwater |', '|---|---|---|']
+_ys, _yg = _yrs('Stream Discharge'), _yrs('Groundwater')
+_f = lambda wt, c: f3.loc[wt, c]
+md += [f'| Earliest restored record (reviewed) | {_ys[0]} | {_yg[0]} |',
+       f'| Earliest NWIS record (any year with data) | {_ys[1]} | {_yg[1]} |',
+       f'| Years added to the start of the record | {_ys[2]} | {_yg[2]} |',
+       f'| Earliest NWIS daily-value / series record | {int(sc.loc["Stream Discharge", "nwis_earliest_series_begin_yr"])} | '
+       f'{int(sc.loc["Groundwater", "nwis_earliest_series_begin_yr"])} |',
+       f'| Sites active before 1900: NWIS / restored (restored with no NWIS link) | '
+       f'{int(sc.loc["Stream Discharge", "nwis_sites_active_pre1900"])} / {int(sc.loc["Stream Discharge", "restored_sites_active_pre1900"])} '
+       f'({int(sc.loc["Stream Discharge", "restored_sites_active_pre1900_no_nwis_link"])}) | '
+       f'{int(sc.loc["Groundwater", "nwis_sites_active_pre1900"])} / {int(sc.loc["Groundwater", "restored_sites_active_pre1900"])} '
+       f'({int(sc.loc["Groundwater", "restored_sites_active_pre1900_no_nwis_link"])}) |',
+       f'| Sites active before 1910: NWIS / restored (restored with no NWIS link) | '
+       f'{int(sc.loc["Stream Discharge", "nwis_sites_active_pre1910"])} / {int(sc.loc["Stream Discharge", "restored_sites_active_pre1910"])} '
+       f'({int(sc.loc["Stream Discharge", "restored_sites_active_pre1910_no_nwis_link"])}) | '
+       f'{int(sc.loc["Groundwater", "nwis_sites_active_pre1910"])} / {int(sc.loc["Groundwater", "restored_sites_active_pre1910"])} '
+       f'({int(sc.loc["Groundwater", "restored_sites_active_pre1910_no_nwis_link"])}) |',
+       f'| **Previously ungauged subwatersheds (HUC12)**: restored data, no NWIS site | '
+       f'**+{int(_f("Stream Discharge", "huc12_restored_no_nwis")):,}** (+{_f("Stream Discharge", "pct_gain_basins")}% on '
+       f'{int(_f("Stream Discharge", "huc12_nwis")):,} NWIS HUC12) | **+{int(_f("Groundwater", "huc12_restored_no_nwis")):,}** '
+       f'(+{_f("Groundwater", "pct_gain_basins")}% on {int(_f("Groundwater", "huc12_nwis")):,}) |',
+       f'| Previously ungauged subbasins (HUC8) | +{int(_f("Stream Discharge", "huc8_restored_no_nwis"))} '
+       f'(+{_f("Stream Discharge", "huc8_pct_gain")}% on {int(_f("Stream Discharge", "huc8_nwis"))} NWIS HUC8) | '
+       f'+{int(_f("Groundwater", "huc8_restored_no_nwis"))} (+{_f("Groundwater", "huc8_pct_gain")}% on '
+       f'{int(_f("Groundwater", "huc8_nwis"))}) |',
+       '', 'NWIS stream records before 1891 are flood peaks only (e.g. Hamilton City 1854, the 1862 flood, Red Bluff '
+       'from 1879), so the restored data do not move the earliest stream year; they add many more early sites.', '',
+       '## California: decades added to basins that already have NWIS sites', '',
+       'Basins with NWIS sites where restored data cover at least one decade in which no NWIS site in that basin '
+       'has data (before NWIS starts, after it ends, or in a gap). Basin-decades = those decades summed over basins.', '',
+       '| | Stream discharge | Groundwater |', '|---|---|---|',
+       f'| HUC12 with NWIS sites | {int(_f("Stream Discharge", "huc12_nwis")):,} | {int(_f("Groundwater", "huc12_nwis")):,} |',
+       f'| HUC12 where restored data add decades | {int(_f("Stream Discharge", "huc12_nwis_filled_by_restored")):,} '
+       f'({100 * _f("Stream Discharge", "huc12_nwis_filled_by_restored") / _f("Stream Discharge", "huc12_nwis"):.0f}%) | '
+       f'{int(_f("Groundwater", "huc12_nwis_filled_by_restored")):,} '
+       f'({100 * _f("Groundwater", "huc12_nwis_filled_by_restored") / _f("Groundwater", "huc12_nwis"):.0f}%) |',
+       f'| Basin-decades added (HUC12) | {int(_f("Stream Discharge", "huc12_decades_added_in_nwis_basins")):,} | '
+       f'{int(_f("Groundwater", "huc12_decades_added_in_nwis_basins")):,} |',
+       f'| HUC8 with NWIS sites | {int(_f("Stream Discharge", "huc8_nwis"))} | {int(_f("Groundwater", "huc8_nwis"))} |',
+       f'| HUC8 where restored data add decades | {int(_f("Stream Discharge", "huc8_nwis_filled_by_restored"))} '
+       f'({100 * _f("Stream Discharge", "huc8_nwis_filled_by_restored") / _f("Stream Discharge", "huc8_nwis"):.0f}%) | '
+       f'{int(_f("Groundwater", "huc8_nwis_filled_by_restored"))} '
+       f'({100 * _f("Groundwater", "huc8_nwis_filled_by_restored") / _f("Groundwater", "huc8_nwis"):.0f}%) |',
+       f'| Basin-decades added (HUC8) | {int(_f("Stream Discharge", "huc8_decades_added_in_nwis_basins"))} | '
+       f'{int(_f("Groundwater", "huc8_decades_added_in_nwis_basins"))} |', '']
 for sec, d in df.groupby('section', sort=False):
     md += [f'## {sec}', '', '| Item | Value | Source |', '|---|---|---|']
     md += [f'| {r.item} | {r.value} | {r.source} |' for r in d.itertuples()]

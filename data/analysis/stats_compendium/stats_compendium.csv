@@ -1,27 +1,27 @@
 section,item,value,source
-1 Volume,collection: metadata rows (one per location per table),"219,810",metadata_base.csv
-1 Volume,collection: tables,"106,214",metadata_base.csv
-1 Volume,collection: pages,"67,643",metadata_base.csv
-1 Volume,collection: documents,603,metadata_base.csv
+1 Volume,"all digitized: metadata rows (one row for each location listed in a table; most tables list 1, some list up to 136)","219,810",metadata_base.csv
+1 Volume,all digitized: tables,"106,214",metadata_base.csv
+1 Volume,all digitized: pages,"67,643",metadata_base.csv
+1 Volume,all digitized: documents,603,metadata_base.csv
 1 Volume,removed: tables with an empty Reducto table,105,data/analysis/manual_review/new_tables_no_csv/excluded_empty_tables.csv
-1 Volume,published: tables,"106,214",table_value_counts_summary.csv
-1 Volume,published: estimated measurements,"18,738,355",table_value_counts_summary.csv
-1 Volume,published: daily-grid tables,"35,719",table_value_counts_summary.csv
-1 Volume,catalog: tables,"102,371",table_value_counts_summary.csv
-1 Volume,catalog: estimated measurements,"18,124,445",table_value_counts_summary.csv
-1 Volume,catalog: daily-grid tables,"34,738",table_value_counts_summary.csv
+1 Volume,all digitized: tables,"106,214",table_value_counts_summary.csv
+1 Volume,all digitized: estimated measurements,"18,738,355",table_value_counts_summary.csv
+1 Volume,all digitized: daily-grid tables,"35,719",table_value_counts_summary.csv
+1 Volume,release (tribal pages removed): tables,"102,371",table_value_counts_summary.csv
+1 Volume,release (tribal pages removed): estimated measurements,"18,124,445",table_value_counts_summary.csv
+1 Volume,release (tribal pages removed): daily-grid tables,"34,738",table_value_counts_summary.csv
 1 Volume,tribal withheld: tables,"3,843",table_value_counts_summary.csv
 1 Volume,tribal withheld: estimated measurements,"613,910",table_value_counts_summary.csv
 1 Volume,tribal withheld: daily-grid tables,981,table_value_counts_summary.csv
-1 Volume,catalog: documents,601,data/catalog/catalog_summary.csv
-1 Volume,catalog: pages,"65,135",data/catalog/catalog_summary.csv
-1 Volume,"catalog: tables on non-data pages (index, report list, narrative)",910,catalog + paper_filters
+1 Volume,release (tribal pages removed): documents,601,data/catalog/catalog_summary.csv
+1 Volume,release (tribal pages removed): pages,"65,135",data/catalog/catalog_summary.csv
+1 Volume,"release (tribal pages removed): tables on non-data pages (index, report list, narrative)",910,catalog + paper_filters
 1 Volume,paper set (California): tables,"94,386","catalog, Figure 1 rule"
 1 Volume,paper set (California): estimated measurements,"17,023,876","catalog, Figure 1 rule"
 1 Volume,paper set (California): pages,"59,920","catalog, Figure 1 rule"
 1 Volume,paper set (California): documents,593,"catalog, Figure 1 rule"
 1 Volume,"paper set: tables with no location, counted as California","13,951","catalog, Figure 1 rule"
-1 Volume,"catalog, data pages: tables outside California","7,075","catalog, Figure 1 rule"
+1 Volume,"release, data pages: tables outside California","7,075","catalog, Figure 1 rule"
 1 Volume,"Figure 1 total (California, 7 core types, dated, start before 1980): measurements","16,407,290","catalog, notebook 01 rule"
 1 Volume,Figure 1: tables,"85,963","catalog, notebook 01 rule"
 2 By water type (paper set),Stream Discharge: tables / measurements (share),"72,430 / 14,311,475 (84.1%)",by_water_type_ca.csv
@@ -74,18 +74,18 @@ section,item,value,source
 6 Locations,"metadata rows, class conflict","1,593 (0.7%)",location_validation/locations.csv
 6 Locations,"metadata rows, evidence scope page","141,163",location_validation/locations.csv
 6 Locations,"metadata rows, evidence scope document","4,193",location_validation/locations.csv
-6 Locations,catalog tables: precise,"78,096",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: approximate,"7,643",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: basin,185,data/catalog/catalog_summary.csv
-6 Locations,catalog tables: conflict,611,data/catalog/catalog_summary.csv
-6 Locations,catalog tables: unlocated,"15,836",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: location_ambiguous,"2,847",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: in California,"80,294",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: outside California,"5,357",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: with county,"85,595",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: with huc8,"81,909",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: with huc12,"74,383",data/catalog/catalog_summary.csv
-6 Locations,catalog tables: with b118 basin,"35,088",data/catalog/catalog_summary.csv
+6 Locations,release tables: precise,"78,096",data/catalog/catalog_summary.csv
+6 Locations,release tables: approximate,"7,643",data/catalog/catalog_summary.csv
+6 Locations,release tables: basin,185,data/catalog/catalog_summary.csv
+6 Locations,release tables: conflict,611,data/catalog/catalog_summary.csv
+6 Locations,release tables: unlocated,"15,836",data/catalog/catalog_summary.csv
+6 Locations,release tables: location_ambiguous,"2,847",data/catalog/catalog_summary.csv
+6 Locations,release tables: in California,"80,294",data/catalog/catalog_summary.csv
+6 Locations,release tables: outside California,"5,357",data/catalog/catalog_summary.csv
+6 Locations,release tables: with county,"85,595",data/catalog/catalog_summary.csv
+6 Locations,release tables: with huc8,"81,909",data/catalog/catalog_summary.csv
+6 Locations,release tables: with huc12,"74,383",data/catalog/catalog_summary.csv
+6 Locations,release tables: with b118 basin,"35,088",data/catalog/catalog_summary.csv
 6 Locations,groundwater metadata rows: precise / approximate / basin / unlocated,21% / 15% / 3% / 61%,locations.csv
 7a Accuracy: table detection,recall at threshold 0.8,"85.3% (81.5% to 88.5%); 2,791 of 3,272 pages, 139 reports",evaluation/detection/recall_curve.csv
 7a Accuracy: table detection,recall at threshold 0.75,"87.5% (84.0% to 90.7%); 2,863 of 3,272 pages, 139 reports",evaluation/detection/recall_curve.csv
@@ -163,14 +163,14 @@ section,item,value,source
 7g Accuracy: measurement counts and quality flags,daily grids: tables within 2% of expected,66.3%,table_value_counts_calendar.csv
 7g Accuracy: measurement counts and quality flags,"hand check, non-daily tables (n=16): current count / hand count, median per table",1.04,value_counts/review/value_count_review_scored.csv x table_value_counts.csv
 7g Accuracy: measurement counts and quality flags,hand check (n=16): total current count / total hand count,1.23,value_counts/review/value_count_review_scored.csv x table_value_counts.csv
-7g Accuracy: measurement counts and quality flags,"catalog tables, digitization quality good","99,501",data/catalog/catalog_summary.csv
-7g Accuracy: measurement counts and quality flags,"catalog tables, digitization quality fair","2,490",data/catalog/catalog_summary.csv
-7g Accuracy: measurement counts and quality flags,"catalog tables, digitization quality poor",351,data/catalog/catalog_summary.csv
+7g Accuracy: measurement counts and quality flags,"release tables, digitization quality good","99,501",data/catalog/catalog_summary.csv
+7g Accuracy: measurement counts and quality flags,"release tables, digitization quality fair","2,490",data/catalog/catalog_summary.csv
+7g Accuracy: measurement counts and quality flags,"release tables, digitization quality poor",351,data/catalog/catalog_summary.csv
 7g Accuracy: measurement counts and quality flags,NWIS nearest_named link = station printed on the page,"18,941 of 20,193",data/catalog/catalog_summary.csv
-8 Out of state and tribal,published (all): tables,"106,214",out_of_state/out_of_state_summary.csv
-8 Out of state and tribal,published (all): measurements,"18,738,355",out_of_state/out_of_state_summary.csv
-8 Out of state and tribal,published (all): pages,"67,643",out_of_state/out_of_state_summary.csv
-8 Out of state and tribal,published (all): documents,603,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,all digitized: tables,"106,214",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,all digitized: measurements,"18,738,355",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,all digitized: pages,"67,643",out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,all digitized: documents,603,out_of_state/out_of_state_summary.csv
 8 Out of state and tribal,California: tables,"97,898",out_of_state/out_of_state_summary.csv
 8 Out of state and tribal,California: measurements,"17,475,890",out_of_state/out_of_state_summary.csv
 8 Out of state and tribal,California: pages,"62,387",out_of_state/out_of_state_summary.csv
@@ -192,7 +192,7 @@ section,item,value,source
 8 Out of state and tribal,"California, tribal (withheld): pages","1,796",out_of_state/out_of_state_summary.csv
 8 Out of state and tribal,"California, tribal (withheld): documents",222,out_of_state/out_of_state_summary.csv
 8 Out of state and tribal,out of state: pages with only out-of-state tables,"5,256",out_of_state/out_of_state_summary.csv
-8 Out of state and tribal,out of state: share of published measurements,0.0674,out_of_state/out_of_state_summary.csv
+8 Out of state and tribal,out of state: share of all digitized measurements,0.0674,out_of_state/out_of_state_summary.csv
 8 Out of state and tribal,out of state: tables located by a point,"6,537",out_of_state/out_of_state_summary.csv
 8 Out of state and tribal,"out of state: tables unlocated, page names only other states","1,779",out_of_state/out_of_state_summary.csv
 8 Out of state and tribal,out of state: year range (table dates),1838-1978,out_of_state/out_of_state_summary.csv
@@ -201,9 +201,9 @@ section,item,value,source
 8 Out of state and tribal,tribal: tribal areas (federally recognized),188,tribal_lands/tribal_withheld_stats.csv
 8 Out of state and tribal,tribal: tribal areas in California,98,tribal_lands/tribal_withheld_stats.csv
 8 Out of state and tribal,tribal: pages withheld by text evidence only (no located point),118,tribal_lands/tribal_withheld_stats.csv
-8 Out of state and tribal,tribal: published tables on withheld pages,"3,843",tribal_lands/tribal_withheld_stats.csv
-8 Out of state and tribal,tribal: published measurements on withheld pages,"613,910",tribal_lands/tribal_withheld_stats.csv
-8 Out of state and tribal,tribal: share of published measurements,3.3%,tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: digitized tables on withheld pages,"3,843",tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: digitized measurements on withheld pages,"613,910",tribal_lands/tribal_withheld_stats.csv
+8 Out of state and tribal,tribal: share of all digitized measurements,3.3%,tribal_lands/tribal_withheld_stats.csv
 9 Superseded numbers (do not quote; kept so old drafts can be spotted),Phi-4 metadata accuracy (dissertation),87% -> replaced by 91% mean of 8 fields (7c),CLAUDE.md work logs
 9 Superseded numbers (do not quote; kept so old drafts can be spotted),Table detection recall (dissertation),79% -> replaced by 85.3% at 0.8 (7a),CLAUDE.md work logs
 9 Superseded numbers (do not quote; kept so old drafts can be spotted),Reducto accuracy on 13 tables (dissertation),100% -> replaced by 96.1% raw / 86.9% CSV (7b),CLAUDE.md work logs

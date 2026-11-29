@@ -92,7 +92,8 @@ huc8_lines = gpd.clip(huc8, ca).boundary
 SWAP = {}
 cidx = counts.set_index('water_type')
 OTHERS = [w for w in CATEGORY_ORDER if w not in ('Stream Discharge', 'Groundwater')]
-PT = dict(s=4.0, alpha=0.7, linewidths=0, rasterized=True, zorder=3)   # points above the white HUC12 lines
+PT = dict(s=6.0, alpha=0.7,   # s 4 -> 6 (Annette 2026-11-28)
+           linewidths=0, rasterized=True, zorder=3)   # points above the white HUC12 lines
 
 
 def base_map(ax, lines=None, lw=0.15, bar=False):
@@ -119,10 +120,13 @@ T_PAD = 13                                     # points between map top and titl
 
 
 def titles(ax, i, name, nloc, nmeas):
-    ax.set_title(S.label(name), fontsize=T_SIZE, pad=T_PAD)
-    ax.text(0.5, 1.0, f'{S.num(nloc)} locations · n = {fmt_meas(nmeas)}', fontsize=N_SIZE, ha='center',
-            va='baseline', transform=offset_copy(ax.transAxes, fig=ax.figure, y=3, units='points'))
-    ax.text(0.0, 1.0, 'abcdefg'[i], fontsize=L_SIZE, fontweight='bold', ha='left', va='baseline',
+    # left-justified next to the panel letter (Annette 2026-11-28): title on the letter's baseline, counts below
+    X_TXT = 11                                     # points from the panel's left edge (just after "a.")
+    ax.text(0.0, 1.0, S.label(name), fontsize=T_SIZE, fontweight='bold', ha='left', va='baseline',
+            transform=offset_copy(ax.transAxes, fig=ax.figure, x=X_TXT, y=T_PAD, units='points'))
+    ax.text(0.0, 1.0, f'{S.num(nloc)} locations · n = {fmt_meas(nmeas)}', fontsize=N_SIZE, ha='left',
+            va='baseline', transform=offset_copy(ax.transAxes, fig=ax.figure, x=X_TXT, y=3, units='points'))
+    ax.text(0.0, 1.0, 'abcdefg'[i] + '.', fontsize=L_SIZE, fontweight='bold', ha='left', va='baseline',
             transform=offset_copy(ax.transAxes, fig=ax.figure, y=T_PAD, units='points'))
 
 
@@ -161,10 +165,10 @@ for wt in sorted(OTHERS, key=lambda w: -cidx.loc[w].locations):
     plot_type(ax, wt, SWAP)
 titles(ax, 2, 'Other categories', int(cidx.loc[OTHERS].locations.sum()),
        int(cidx.loc[OTHERS].est_measurements.sum()))
-ax.legend(handles=[Line2D([0], [0], marker='o', ls='', markersize=3.5, alpha=0.8,
+ax.legend(handles=[Line2D([0], [0], marker='o', ls='', markersize=4, alpha=0.8,
                           markerfacecolor=get_color_for(w), markeredgewidth=0,
                           label=f'{S.label(w)} ({S.num(cidx.loc[w].locations)})') for w in OTHERS],
-          loc='upper right', bbox_to_anchor=(1.0, 1.0), fontsize=S.SMALL, frameon=False,
+          loc='upper right', bbox_to_anchor=(0.94, 1.0), fontsize=S.SMALL, frameon=False,   # moved left (2026-11-28)
           handletextpad=0.3, borderaxespad=0.2)
 fig.subplots_adjust(left=0.005, right=0.995, top=0.86, bottom=0.01, wspace=-0.12)
 save(fig, 'fig2_category_maps_3panel')

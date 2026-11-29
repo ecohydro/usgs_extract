@@ -114,6 +114,32 @@ def filled_hucs(sites, nwis):
     return {h for h, d in r_dec.items() if h in n_dec.index and (d - n_dec[h])}
 
 
+def level_stats(sites, nwis, layer, col, keep=()):
+    """Same classes as the maps, at one HUC level (stats only; Annette 2026-11-28), using exactly the rules of
+    huc_set (basin membership: every basin a point falls in) and filled_hucs (decades: first basin per point).
+    Adds the number of basin-decades restored data add to NWIS basins. Keys in `keep` are not emitted (so the
+    original HUC12 columns are never overwritten)."""
+    def members(lat, lon):
+        q = gpd.GeoDataFrame(geometry=gpd.points_from_xy(lon, lat), crs='EPSG:4326')
+        return set(gpd.sjoin(q, layer[[col, 'geometry']], how='inner', predicate='within')[col])
+
+    def of(lat, lon, index):
+        q = gpd.GeoDataFrame({'k': index}, geometry=gpd.points_from_xy(lon, lat), crs='EPSG:4326')
+        return gpd.sjoin(q, layer[[col, 'geometry']], how='left', predicate='within').drop_duplicates('k')             .set_index('k')[col]
+    n_set = members(nwis.dec_lat_va.values, nwis.dec_long_va.values)
+    r_set = members(sites.lat.values, sites.lon.values)
+    nh = of(nwis.dec_lat_va.values, nwis.dec_long_va.values, nwis.index)
+    rh = of(sites.lat.values, sites.lon.values, sites.index)
+    n_dec = pd.Series(nwis.decades.values, index=nwis.index).groupby(nh).agg(lambda x: set().union(*x))
+    r_dec = pd.Series(sites.dec.values, index=sites.index).groupby(rh).agg(lambda x: set().union(*x))
+    added = {h: d - n_dec[h] for h, d in r_dec.items() if h in n_dec.index and (d - n_dec[h]) and h in n_set}
+    out = {f'{col}_total': layer[col].nunique(), f'{col}_nwis': len(n_set), f'{col}_restored': len(r_set),
+           f'{col}_restored_no_nwis': len(r_set - n_set), f'{col}_nwis_filled_by_restored': len(added),
+           f'{col}_decades_added_in_nwis_basins': int(sum(len(v) for v in added.values())),
+           f'{col}_pct_gain': round(100 * len(r_set - n_set) / len(n_set), 1)}
+    return {k: v for k, v in out.items() if k not in keep}
+
+
 results, stats = {}, []
 for wt, csv in [('Stream Discharge', 'ca_stream_sites_expanded.csv'),
                 ('Groundwater', 'ca_groundwater_sites.csv')]:
@@ -131,7 +157,11 @@ for wt, csv in [('Stream Discharge', 'ca_stream_sites_expanded.csv'),
                   'huc12_nwis': len(n_h), 'huc12_nwis_filled_by_restored': len(f_h),
                   'huc12_nwis_only': len(n_h - f_h), 'huc12_restored': len(r_h),
                   'huc12_restored_no_nwis': len(r_h - n_h), 'huc12_total': len(huc),
-                  'pct_gain_basins': round(100 * len(r_h - n_h) / len(n_h), 1)})
+                  'pct_gain_basins': round(100 * len(r_h - n_h) / len(n_h), 1),
+                  **level_stats(sites, nwis, huc, 'huc12', keep=('huc12_total', 'huc12_nwis', 'huc12_restored',
+                                                                 'huc12_restored_no_nwis', 'huc12_nwis_filled_by_restored',
+                                                                 'huc12_pct_gain')),
+                  **level_stats(sites, nwis, huc8, 'huc8')})
     print(wt, '\n', ts.to_string(), '\n')
 st = pd.DataFrame(stats)
 st.to_csv(A / f'fig3_stats{TAG}.csv', index=False)
@@ -191,7 +221,7 @@ for STYLE in ('bars',):
 
     for ax, letter in zip(axes.flat, 'abcd'):   # lower-case bold panel letters (Annette, 2026-11-15)
         # same baseline as the panel title: title sits TITLE_PAD points above the axes top, baseline-aligned
-        ax.text(-0.02, 1.0, letter, fontsize=LETTER_SIZE, fontweight='bold', ha='right', va='baseline',
+        ax.text(-0.02, 1.0, letter + '.', fontsize=LETTER_SIZE, fontweight='bold', ha='right', va='baseline',
                 transform=offset_copy(ax.transAxes, fig=fig, y=TITLE_PAD, units='points'))
     fig.subplots_adjust(left=0.08, right=0.98, top=0.95, bottom=0.10, wspace=0.12, hspace=0.42)
     for ext in ('png', 'pdf'):

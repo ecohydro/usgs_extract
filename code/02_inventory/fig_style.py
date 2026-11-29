@@ -53,7 +53,8 @@ def apply():
 def letter(ax, s, x=-0.02, y=1.0, **kw):
     """Lower-case bold panel letter, same size as the rest of the figure (baseline of a loc='left' title)."""
     kw = {'ha': 'right', 'va': 'baseline', **kw}
-    return ax.text(x, y, s.lower(), transform=ax.transAxes, fontsize=LETTER, fontweight='bold', **kw)
+    s = s.lower().rstrip('.') + '.'          # letter followed by a period (Annette, 2026-11-28)
+    return ax.text(x, y, s, transform=ax.transAxes, fontsize=LETTER, fontweight='bold', **kw)
 
 
 def label(name):
