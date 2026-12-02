@@ -15,7 +15,7 @@ supplementary figures are in `figures/supplement/`, figures no longer used in `f
 | 2 | Maps by water category (stream discharge, groundwater, other five categories) | `code/02_inventory/fig2_category_maps.py` | `figures/fig2_category_maps_3panel.png/.pdf` |
 | 3 | Restored sites compared with NWIS | `code/02_inventory/fig3_nwis_comparison.py` | `figures/fig3_nwis_comparison.png/.pdf` |
 | 4 | Santa Ynez example (watershed map; Gibraltar annual flow) | `code/04_vignettes/santa_ynez/fig_santa_ynez.py` | `figures/fig4_santa_ynez.png/.pdf` |
-| 5 | Solano County groundwater example (WSP 1464 water levels): a map of restored vs NWIS wells; b Putah-area network 1931-1951 (all wells, depths as printed) | `code/04_vignettes/groundwater_example/fig5_solano.py` | `figures/fig5_solano.png/.pdf` |
+| 5 | Solano County groundwater example (WSP 1464 water levels): a years with readings, restored wells vs NWIS-only wells (stacked band); b change in depth to water 1931-34 vs. 1948-51 at 28 restored wells | `code/04_vignettes/groundwater_example/fig5_solano_coverage.py` (parser `solano_wsp1464_parse.py`, locations `solano_wsp1464_locate.py`) | `figures/fig5_solano_coverage_change_band.png/.pdf` |
 | M1 | Methods overview flowchart | `code/01_digitization/methods_figures/render_slides.py` (slide `project/slides/overview.html`, mirror of the Claude Slides deck) | `figures/methods_overview.png/.pdf` |
 | M2 | One table through the pipeline (report 1264 p31: detected, digitized, metadata) | same script (slide `example.html`); panel images from `render_detection_example.py`, `render_table_examples.py`, `render_metadata_example.py` | `figures/methods_example.png/.pdf` |
 

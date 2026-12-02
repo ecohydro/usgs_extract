@@ -39,7 +39,12 @@ OUT = A / 'gw_example'
 DOC, P0, P1 = '2809', 518, 659
 
 WELL = r'(\d{1,2})/(\d{1,2})([EW])\s*-\s*(\d{1,2})([A-R])(\d{1,2})'
-HEAD_RE = re.compile(r'(?:^|level\s+|Water\s+)' + WELL + r'\s*(\([^)]*\))?\s*[.,-]', re.I)
+# a heading needs '.', ',' or '-' after the well number, OR an alias in parentheses followed by text: Reducto
+# sometimes drops the period ('4/1E-5F1 (DWR 194) C. M. Engell.', p. 641; fixed 2026-12-01 -- its readings had
+# been credited to 4/2W-9A1, the last well on p. 640), or an alias whose closing bracket was lost
+# ('8/3E-8B1 (UC A Foppiano.', p. 631; its 22 readings had been credited to 8/3E-7H1) or its opening bracket
+# ('8/1W-21B2 317A). L. Emery.', p. 576). Audit 2026-12-01: all 130 text blocks starting with a well number match.
+HEAD_RE = re.compile(r'(?:^|level\s+|Water\s+)' + WELL + r'\s*(\([^)]*\))?(?:\s*[.,-]|(?<=\))\s+[A-Z]|\s+\(|\s+[\w ]{1,12}\)\s*[.,])', re.I)
 CONT_RE = re.compile(WELL + r'.{0,60}?Continued', re.I)
 MONTH = r'(Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*'
 DATE_RE = re.compile(r'^\W*' + MONTH + r'\.?\s*(\d{1,2})\s*[,.]?\s*(\d{4})?\s*$', re.I)
@@ -73,6 +78,8 @@ def parse_value(raw):
     if not m:
         return None, fn, 'not a number'
     note = 'trailing period (digits may be lost)' if s.endswith('.') else ''
+    if s.startswith('.'):                     # '.27' for 9.27: leading digit lost (20 values, 2026-12-01)
+        note = 'leading digit lost'
     if m.group(2):
         note = 'plus sign'
     return float(m.group(1).rstrip('.') or 'nan'), fn, note

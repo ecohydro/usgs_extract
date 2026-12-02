@@ -1,0 +1,17 @@
+,value
+H/M basins,94
+H/M basins with restored GW sites,64
+restored GW sites in H/M basins,2239
+  of which no NWIS link,734
+restored GW measurements in H/M basins (all located tables),153312
+restored GW measurements in H/M basins (dated <= 1979),101760
+NWIS wells <= 1979 in H/M basins,18744
+restored sites with first record before 1950 / NWIS wells active before 1950,762 / 1565
+basins where restored data start before the first NWIS decade,36
+basins with >= 1 decade of restored data and no NWIS data,37
+basin-decades added,58
+basin-decades added before the first NWIS decade,57
+CHECKED: basins with added decades (any groundwater data / water levels),37 / 15
+CHECKED: basin-decades added (any / water levels),58 / 23
+CHECKED: basins whose record starts earlier (any / water levels),36 / 14
+"CHECKED: years earlier, water levels (median decades)",2.0

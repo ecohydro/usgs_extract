@@ -87,6 +87,11 @@ cat['ca_group'] = np.select([has_pt & cat.state.eq('California'), has_pt, pc.eq(
                              cat.page_state_class.eq('out_of_state')],
                             ['ca_located', 'outside_ca', 'ca_located', 'outside_ca'], default='ca_unlocated')
 ca = cat[cat.ca_group != 'outside_ca'].copy()
+# Not Water Related tables are not water data: out of the paper set and all its totals (Annette 2026-12-01)
+_nwr = ca.water_type.eq('Not Water Related')
+add(S, 'excluded from the paper set: Not Water Related tables / measurements (California)',
+    f'{int(_nwr.sum()):,} / {int(ca.loc[_nwr, "n_measurements"].sum()):,}', 'catalog, Figure 1 rule')
+ca = ca[~_nwr].copy()
 add(S, 'paper set (California): tables', len(ca), 'catalog, Figure 1 rule')
 add(S, 'paper set (California): estimated measurements', int(ca.n_measurements.sum()), 'catalog, Figure 1 rule')
 add(S, 'paper set (California): pages', len(ca.drop_duplicates(['doc_id', 'page_number'])), 'catalog, Figure 1 rule')
@@ -114,7 +119,7 @@ _in = gpd.sjoin(_g[['geometry']], _ca_poly[['geometry']], how='left', predicate=
 _loc = _loc[_in.groupby(level=0).any().reindex(_loc.index, fill_value=False).values]
 _loc['xy'] = _loc.latitude.round(5).astype(str) + ',' + _loc.longitude.round(5).astype(str)
 ORDER = ['Stream Discharge', 'Groundwater', 'Reservoir', 'Irrigation', 'Springs', 'Precipitation', 'Water Quality',
-         'Other', 'Not Water Related']
+         'Other']
 summ = []
 for wt in ORDER:
     t = ca[ca.water_type == wt]
@@ -372,7 +377,7 @@ md = ['# Stats compendium', '',
       'all digitized minus withheld tribal pages, i.e. what is shared (catalog, HydroShare, per-location file); '
       '**paper set** = release, data pages, '
       'California scope (Figure 1 rule: located in CA, B118 basin, or unlocated on a page that does not '
-      'name only other states).', '',
+      'name only other states), water data only (Not Water Related tables excluded, 2026-12-01).', '',
       '## California summary (paper set)', '',
       '| Water type | Tables | % of tables | Documents | Est. measurements | % of measurements | Unique locations |',
       '|---|---|---|---|---|---|---|']
@@ -380,8 +385,8 @@ md += [f'| {"**Total**" if r.water_type == "Total" else r.water_type} | {r.table
        f'{r.est_measurements:,} | {r.pct_measurements:.1f}% | {r.unique_locations:,} |' for r in summ.itertuples()]
 md += ['', 'Documents and unique locations do not add up to the totals: a report or a location can hold several '
        'water types. Unique locations = distinct points of located tables inside California (as Figure 2, but '
-       'including undated tables). Not Water Related = tables the metadata model judged not to hold water data; '
-       'they stay in the release but are left out of Figures 1-2.', '']
+       'including undated tables). Not Water Related tables (judged by the metadata model not to hold water data) '
+       'are not in these totals; they stay in the release but are left out of the paper.', '']
 
 # ---- scope vs NWIS (Annette 2026-11-28): years, previously ungauged basins, decades added to NWIS basins
 def _yrs(wt):

@@ -16,29 +16,29 @@ section,item,value,source
 1 Volume,release (tribal pages removed): documents,601,data/catalog/catalog_summary.csv
 1 Volume,release (tribal pages removed): pages,"65,135",data/catalog/catalog_summary.csv
 1 Volume,"release (tribal pages removed): tables on non-data pages (index, report list, narrative)",910,catalog + paper_filters
-1 Volume,paper set (California): tables,"94,386","catalog, Figure 1 rule"
-1 Volume,paper set (California): estimated measurements,"17,023,876","catalog, Figure 1 rule"
-1 Volume,paper set (California): pages,"59,920","catalog, Figure 1 rule"
-1 Volume,paper set (California): documents,593,"catalog, Figure 1 rule"
-1 Volume,"paper set: tables with no location, counted as California","13,951","catalog, Figure 1 rule"
+1 Volume,excluded from the paper set: Not Water Related tables / measurements (California),"3,207 / 271,786","catalog, Figure 1 rule"
+1 Volume,paper set (California): tables,"91,179","catalog, Figure 1 rule"
+1 Volume,paper set (California): estimated measurements,"16,752,090","catalog, Figure 1 rule"
+1 Volume,paper set (California): pages,"57,267","catalog, Figure 1 rule"
+1 Volume,paper set (California): documents,532,"catalog, Figure 1 rule"
+1 Volume,"paper set: tables with no location, counted as California","10,845","catalog, Figure 1 rule"
 1 Volume,"release, data pages: tables outside California","7,075","catalog, Figure 1 rule"
 1 Volume,"Figure 1 total (California, 7 core types, dated, start before 1980): measurements","16,407,290","catalog, notebook 01 rule"
 1 Volume,Figure 1: tables,"85,963","catalog, notebook 01 rule"
-2 By water type (paper set),Stream Discharge: tables / measurements (share),"72,430 / 14,311,475 (84.1%)",by_water_type_ca.csv
-2 By water type (paper set),Irrigation: tables / measurements (share),"4,597 / 943,300 (5.5%)",by_water_type_ca.csv
-2 By water type (paper set),Reservoir: tables / measurements (share),"3,905 / 714,135 (4.2%)",by_water_type_ca.csv
+2 By water type (paper set),Stream Discharge: tables / measurements (share),"72,430 / 14,311,475 (85.4%)",by_water_type_ca.csv
+2 By water type (paper set),Irrigation: tables / measurements (share),"4,597 / 943,300 (5.6%)",by_water_type_ca.csv
+2 By water type (paper set),Reservoir: tables / measurements (share),"3,905 / 714,135 (4.3%)",by_water_type_ca.csv
 2 By water type (paper set),Groundwater: tables / measurements (share),"8,129 / 575,572 (3.4%)",by_water_type_ca.csv
-2 By water type (paper set),Not Water Related: tables / measurements (share),"3,207 / 271,786 (1.6%)",by_water_type_ca.csv
 2 By water type (paper set),Water Quality: tables / measurements (share),"826 / 85,001 (0.5%)",by_water_type_ca.csv
 2 By water type (paper set),Precipitation: tables / measurements (share),"417 / 60,344 (0.4%)",by_water_type_ca.csv
 2 By water type (paper set),Springs: tables / measurements (share),"802 / 56,322 (0.3%)",by_water_type_ca.csv
 2 By water type (paper set),Other: tables / measurements (share),"73 / 5,941 (0.0%)",by_water_type_ca.csv
-3 Record type (paper set),daily: tables / measurements,"42,773 / 13,648,379 (80.2%)",record_type_by_water_type_ca.csv
-3 Record type (paper set),discrete: tables / measurements,"21,694 / 1,569,782 (9.2%)",record_type_by_water_type_ca.csv
-3 Record type (paper set),monthly: tables / measurements,"14,309 / 991,188 (5.8%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),daily: tables / measurements,"42,773 / 13,648,379 (81.5%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),discrete: tables / measurements,"21,694 / 1,569,782 (9.4%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),monthly: tables / measurements,"14,309 / 991,188 (5.9%)",record_type_by_water_type_ca.csv
 3 Record type (paper set),annual: tables / measurements,"8,757 / 289,839 (1.7%)",record_type_by_water_type_ca.csv
-3 Record type (paper set),not given: tables / measurements,"3,314 / 279,807 (1.6%)",record_type_by_water_type_ca.csv
-3 Record type (paper set),no_time_series: tables / measurements,"3,539 / 244,881 (1.4%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),no_time_series: tables / measurements,"3,539 / 244,881 (1.5%)",record_type_by_water_type_ca.csv
+3 Record type (paper set),not given: tables / measurements,"107 / 8,021 (0.0%)",record_type_by_water_type_ca.csv
 4 Temporal and spatial scope vs NWIS,Stream Discharge: earliest restored record (reviewed),"1,861",scope_extension_stats.csv
 4 Temporal and spatial scope vs NWIS,Stream Discharge: earliest NWIS year with data (actual years),"1,854",scope_extension_stats.csv
 4 Temporal and spatial scope vs NWIS,"Stream Discharge: sites active before 1900, NWIS vs restored (no NWIS link)",26 vs 115 (73),scope_extension_stats.csv

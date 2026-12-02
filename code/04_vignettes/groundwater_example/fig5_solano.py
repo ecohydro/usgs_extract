@@ -35,7 +35,7 @@ import fig_style as S  # noqa: E402
 
 A = ROOT / 'data/analysis'
 G = A / 'gw_example'
-FIG = ROOT / 'manuscript/figures'
+FIG = ROOT / 'manuscript/figures/archived/fig5_drafts_2026-12-01'   # superseded by fig5_solano_coverage.py (Annette 2026-12-01)
 # Figure 3 scheme in all figures (Annette 2026-11-19, fig_style.py): restored blue, NWIS grey, both gold
 RESTORED, NWIS_C, NWIS_LIGHT, BOTH, STAR = S.RESTORED, S.NWIS_DARK, '#C4C4C4', S.BOTH, 'white'
 S.apply()

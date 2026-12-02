@@ -34,15 +34,4 @@ Star: gauge below Gibraltar Dam (NWIS 11123000). (b) Annual mean discharge at Gi
 restored values not in NWIS (water years 1921–1933). Gold crosses: restored values also held in NWIS. Dashed lines: completion of
 Gibraltar Dam (1920) and of Juncal Dam upstream (1930).
 
-**Figure 5.** Restored groundwater levels in Solano County from USGS Water-Supply Paper 1464 (Thomasson and others,
-1960). (a) Restored groundwater sites, 1912–1977 (n = 166; blue: 139 wells with water-level records in Water-Supply Paper 1464
-and 27 sites from nine other reports), and NWIS wells with a reading before
-1950 (n = 9; dark grey) or with readings 1950–1979 only (n = 424; open squares), in the California Department of
-Water Resources Bulletin 118 groundwater subbasins that hold the restored wells (Solano, Yolo, Suisun-Fairfield
-Valley). Star: well 8N/1E-15B1. (b) Depth to water (feet below land surface) in the Putah area, 1931–1951: median
-(line) and 25th–75th percentile (band) of the annual mean depth of the restored wells (101 wells), for years with at
-least 10 wells; squares, NWIS annual means for well 8N/1E-15B1. Lower panel: wells measured per year, restored and
-NWIS (within 2 km of the area spanned by the restored wells). Readings 1931–1942 are from the University of
-California, Davis, and 1948–1951 from USGS, so the sets of wells differ between the two periods. Depths are as
-printed; NWIS holds the 15B1 readings for these years 1.7 ft deeper. Many water-level pages of the report were not
-digitized, so the restored counts are a lower bound.
+**Figure 5.** Restored groundwater-level records in Solano County, California, compared with the USGS National Water Information System (NWIS). (a) Years with water-level readings, 1918–1979, for restored wells (n = 144) and NWIS wells (n = 422). Blue, years held only in the restored reports; gold, years also held in NWIS. Bottom band: the 422 NWIS wells stacked into one row; darker shading means more of these wells were measured that year, and numbers give the wells measured in each decade (a well measured in several decades is counted in each). (b) Change in depth to water (feet below land surface) at 28 restored wells between 1931–1934 and 1948–1951. Eighteen wells trend exhibit deepening water levels (red) with 10 wells shallowing (blue), with a range of −16.9 to +7.5 ft. Only one digitally available NWIS well with readings in both periods exists (8N/1E-15B1; open square). Each well is compared only with itself. Readings in the earlier period were mostly made by the University of California, Davis (23 of the 28 wells) and those in the later period by other agencies, including the USGS.

@@ -2349,3 +2349,77 @@ Figures 1-4 regenerated and looked at (no layout problems). Figure 4: 92 restore
   San Diego starts Jan 1850; not yet entered in the review file.
 - Remaining big items: HydroShare package (public per-location file is ready), user guide citation/license,
   open-source code package.
+
+## Session Log — December 1, 2026 — Figure 5 reframed without the 15B1 focus
+- New script `code/04_vignettes/groundwater_example/fig5_solano_coverage.py` (fig5_solano.py kept for the 15B1
+  version). Outputs: `fig5_solano_coverage` (a = map, no circle/star; b = coverage grid of ALL restored wells) and
+  `fig5_solano_coverage_change` (a = coverage grid; b = change map 1931-42 -> 1948-51, no star).
+  Data: `gw_example/fig5_coverage_grid.csv`, `fig5_change_1931-42_1948-51.csv`.
+- Grid rows: 141 restored wells (134 WSP 1464 wells with a reading value + 7 wells from other reports' water-level
+  records in the subbasins, 1959-77, linked to an NWIS/WSP well within 0.3 km) and 422 NWIS-only wells (NWIS wells
+  in the three subbasins with a reading <= 1979). 11 restored wells are also NWIS wells.
+  Well-years: restored only 950, both 38, NWIS only 804. Wells with data, restored vs NWIS: 1918-29 22 vs 2;
+  1930-42 61 vs 2; 1943-51 113 vs 16; 1952-79 24 vs 423. Change map unchanged (32 wells, median +5.3 ft).
+- Map legend says 146 restored wells (139 WSP incl. 5 with no reading value + 7 others) vs 141 grid rows.
+- Awaiting Annette's choice between the two drafts; then rewrite the Figure 5 caption.
+- **Chosen (Annette, Dec 1): fig5_solano_coverage_change.** Panel a now = grid of the 141 restored wells only (grey
+  in a restored row = NWIS year at that well) + count strip of NWIS-only wells per year (422 wells; 0-1 per year
+  before 1948, 7-8 in 1950-51, 73 in 1979). fig5_solano_coverage (map version) still produced. Caption not yet rewritten.
+- **Band version (Dec 1):** `fig5_solano_coverage_change_band` — one grid; the 422 NWIS-only wells stacked into one
+  thin band under the restored rows (grey shade = NWIS-only wells measured that year, PowerNorm 0.5; number = NWIS-only
+  wells measured in that decade: 1920s 2, 1940s 3, 1950s 99, 1960s 140, 1970s 219; a well can count in several decades).
+  Strip version kept for comparison.
+- **Restored rows show restored years only (Annette, Dec 1):** grey (NWIS-only years at a restored well) removed from
+  the restored rows in both panel-a versions (`restored_rows()`); 5 restored wells have NWIS-only years elsewhere
+  (15B1, 7/1E-33R1, 8/1E-33Q2, 11/3E-30D1, 11/2E-14F2) -> say so in the caption. Legend: "Restored, not in NWIS" /
+  "Restored, also in NWIS"; grey = NWIS-only wells only.
+- **Panel b fixes (Annette, Dec 1):** NWIS squares now counted inside the map extent only (12 of the 16 subbasin
+  wells with readings 1931-51 fall inside). Colour bar ends labelled Shallower (blue) / Deeper (red); the scale was
+  already blue = shallower, red = deeper. Seasonal bias noted and NOT corrected (Annette's decision): early readings
+  mostly Apr-May / Oct-Nov, late readings year-round.
+- **WSP 1464 parser fix (Dec 1):** well headings missed when Reducto dropped punctuation/brackets
+  ('4/1E-5F1 (DWR 194) C. M. Engell.' p641; '8/3E-8B1 (UC A Foppiano.' p631; '8/1W-21B2 317A).' p576; '8/3E-7H1 (UC8)'
+  p631) -> 103 readings had been credited to the previous well (p641 13 -> 4/1E-5F1, p631 51 -> 8/3E-7H1 and 22 ->
+  8/3E-8B1, p576 17 -> 8/1W-21B2). Audit: all 130 text blocks starting with a well number now match HEAD_RE.
+  New note 'leading digit lost' (20 values like '.27' for 9.27), excluded from static readings. Wells 139 -> 143
+  (137 with readings); coverage grid restored wells 141 -> 144. Change 1931-42: still 32 wells, median +5.3 ft.
+- **Period test (Annette, Dec 1):** `--early A B` / `--late A B` options; non-default runs write only the band figure,
+  suffixed. Early 1931-34 vs late 1948-51 (equal 4 yr): 28 wells, median +2.3 ft, deeper 18 / shallower 10,
+  -16.9 (4/1E-5F1, checked on page image) to +7.5 ft. Panel b legend moved below the colour bar.
+- **DECISION (Annette, Dec 1): Figure 5 panel b uses equal 4-yr periods, early 1931-34 vs late 1948-51** (now the
+  script default; 1931-42 via `--early 1931 1942`). Main file fig5_solano_coverage_change_band.png: 28 wells,
+  median +2.3 ft, 18 deeper / 10 shallower. Readings: early 176 (median 6/well), late 210 (median 4/well).
+  NWIS squares under review: of the 16 NWIS wells with readings 1931-51 only 8/1E-15B1 has readings in BOTH periods.
+- **Panel b NWIS square = option 2 (Annette, Dec 1):** only NWIS wells with readings in BOTH periods are drawn = one
+  well, 8/1E-15B1 (square around its restored circle; restored change +1.85 ft). Caption: NWIS supports this
+  comparison at 1 well vs 28 restored wells.
+- **Figure 5 DONE (Annette, Dec 1):** fig5_solano_coverage_change_band = Figure 5; caption drafted in
+  manuscript/figure_captions.md (Annette to edit). Text size left at the shared 7 pt (letters too), per Annette.
+  Early-period agencies (28 wells, from WSP descriptions): University of California 23, Division of Water Resources 2,
+  City of Vallejo 1, not stated 2 (descriptions truncated at 600 chars); late period includes USGS and USBR.
+- **Fig 5 drafts archived (Dec 1):** manuscript/figures/archived/fig5_drafts_2026-12-01/ (fig5_solano = 15B1 version,
+  fig5_solano_change, fig5_solano_coverage, fig5_solano_coverage_change). Both scripts now write drafts there; only
+  fig5_solano_coverage_change_band.png/.pdf stays in manuscript/figures. manuscript/README.md row 5 updated.
+- Fig 5 caption: Annette's condensed version in manuscript/figure_captions.md; removed text kept in Claude Doc 'Results' https://claude.ai/artifact/QQ3pumMsBF4GHueYiSiqS7
+- Results outline (Dec 1) in the Claude Doc 'Results' (https://claude.ai/artifact/QQ3pumMsBF4GHueYiSiqS7): Result 1 stream majority + record types; Result 2 sites/spatial scope + focus areas; suggested Result 3 early record/gaps; figure placement table. Numbers from stats_compendium (2026-11-28) + Fig 5 (2026-12-01).
+- **SGMA re-run (Dec 1, 09_sgma_groundwater_basins.py):** NWIS first year / wells <=1979 now from measurement years
+  (nwis_years_gw.csv); new corroboration columns (docs_before_nwis, wl_docs_before_nwis, predates_nwis_2docs,
+  predates_nwis_wl_2docs). High/Medium: 94 basins, 71 with restored GW, 0 never-NWIS, 4 no NWIS before 1980 (all
+  single-report), 38 predate first NWIS well (October's "53" was Phi-4 era) but only 8 with >=2 reports and 4 with
+  water-level tables in >=2 reports (San Jacinto 1904 vs 1939; LA Coastal Plain-Santa Monica 1907 vs 1966; Petaluma
+  1905 vs 1953; San Pasqual 1912 vs 1933). Not page-checked. Catalog water_level flag undercounts headerless well
+  tables (e.g. WSP 1464), so wl counts are a lower bound. Annette may not report this.
+- **Not Water Related out of the paper set (Annette, Dec 1):** 23_stats_compendium.py now drops NWR tables from the
+  California paper set (3,207 tables, 271,786 meas.). Paper set now 91,179 tables / 16,752,090 meas. / 532 docs /
+  8,503 unique locations; stream 79.4% of tables, 85.4% of meas.; daily 81.5% of meas. overall. Per-type counts
+  unchanged. Compendium re-run 2026-12-01; Results doc updated.
+- **SGMA basins page-checked (Dec 1):** new `code/02_inventory/09b_sgma_basin_sites.py` (Figure 3 site rule via
+  site_activity; NWIS wells <=1979 with actual decades) -> data/analysis/sgma/ (sgma_basin_sites.csv,
+  sgma_basin_decades_added.csv, sgma_decades_added_records.csv, sgma_summary.csv). Every page behind an added decade
+  in a High/Medium basin classed in sgma_page_checks.csv (water_level / other / exclude; 112 pages, 31 docs; images
+  checked for 2513 p411, 22610 p17). Excluded: namesake errors (1139 Lemon->Mound, 11427 Riviera->Santa Monica,
+  2252 Santa Ana canals->Cosumnes), no dated measurement (38936, 53325 China Lake ranges, 53590 p28, 22610 p17 years
+  drilled, 2809 p182 hydrograph list). Result: 64 of 94 H/M basins, 2,239 sites (734 no NWIS link), 153,312 meas.;
+  NWIS 18,744 wells <=1979. Record starts earlier in 36 basins (any GW data) / 14 (dated water levels; 23
+  basin-decades; median 2 decades earlier). Doc 1084 (1913 chemistry) alone gave 13 added decades -> 'other'.
+  Site/measurement totals beyond the added-decade pages are not page-checked.

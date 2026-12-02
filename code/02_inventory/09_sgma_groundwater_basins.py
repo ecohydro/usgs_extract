@@ -29,6 +29,11 @@ points only, data pages only; restored_meas = n_measurements (19_value_counts.py
 restored_first_yr uses measurement dates (year_start; fallback years are never set in the
 new metadata). NWIS first year = begin_year of the site file (one series per site), NOT the
 actual-years basis of Figure 3 -- exploratory only.
+
+2026-12-01 (Annette asked to redo the SGMA point): NWIS first year and "wells <= 1979" now come from the years with
+water-level measurements (nwis_years_gw.csv, parameter 72019, as in Figure 3), falling back to begin_year only for
+wells with no actual years. predates_nwis is also reported corroborated: >= 2 reports with a table dated before the
+basin's first NWIS year (predates_nwis_2docs), and for water-level tables only (variables contains water_level).
 """
 
 import pandas as pd
@@ -42,6 +47,7 @@ root         = Path(__file__).resolve().parents[2]
 parquet_path = root / 'data/analysis/processed_metadata.parquet'
 table_path   = root / 'data/analysis/table_level_metadata_published.csv'
 nwis_path    = root / 'data/analysis/nwis_sites/ca_groundwater_sites.csv'
+nwis_years   = root / 'data/analysis/nwis_sites/nwis_years_gw.csv'
 spatial_path = root / 'data/analysis/spatial'
 out_path     = root / 'data/analysis/sgma_basin_groundwater_coverage.csv'
 
@@ -84,6 +90,11 @@ r_tab = to_basin(points(tl, 'lon_combined', 'lat_combined'))
 nw = pd.read_csv(nwis_path, low_memory=False).drop_duplicates('site_no')
 nw = nw[nw['dec_lat_va'].notna() & nw['dec_long_va'].notna()]
 n_sites = to_basin(points(nw, 'dec_long_va', 'dec_lat_va'))
+ny = pd.read_csv(nwis_years, dtype={'site_no': str})
+nw_first = ny.groupby('site_no')['year'].min()            # first year with a water-level measurement
+n_sites['site_no'] = n_sites['site_no'].astype(str)
+n_sites['first_yr'] = n_sites['site_no'].map(nw_first).fillna(n_sites['begin_year'])
+print(f"NWIS wells in basins: {len(n_sites)}; first year from measurements {n_sites['site_no'].isin(nw_first.index).sum()}")
 
 key = 'Basin_Subbasin_Number'
 agg = pd.DataFrame({
@@ -94,12 +105,20 @@ agg = pd.DataFrame({
     'restored_first_yr':   r_tab.groupby(key)['year_start'].min(),
     'restored_last_yr':    r_tab.groupby(key)['year_end'].max(),
     'nwis_sites':          n_sites.groupby(key).size(),
-    'nwis_sites_le1979':   n_sites[n_sites['begin_year'] <= NWIS_YEAR_CUTOFF].groupby(key).size(),
-    'nwis_first_yr':       n_sites.groupby(key)['begin_year'].min(),
+    'nwis_sites_le1979':   n_sites[n_sites['first_yr'] <= NWIS_YEAR_CUTOFF].groupby(key).size(),
+    'nwis_first_yr':       n_sites.groupby(key)['first_yr'].min(),
 })
+# corroboration: tables / reports dated before the basin's first NWIS year
+r_tab['nwis_first_yr'] = r_tab[key].map(agg['nwis_first_yr'])
+early = r_tab[r_tab['year_start'] < r_tab['nwis_first_yr'].fillna(9999)]
+wl = early[early['variables'].fillna('').str.contains('water_level')]
+agg['tables_before_nwis'] = early.groupby(key).size()
+agg['docs_before_nwis'] = early.groupby(key)['doc_id'].nunique()
+agg['wl_docs_before_nwis'] = wl.groupby(key)['doc_id'].nunique()
+agg['restored_first_wl_yr'] = r_tab[r_tab['variables'].fillna('').str.contains('water_level')].groupby(key)['year_start'].min()
 out = basins.drop(columns='geometry').merge(agg, left_on=key, right_index=True, how='left')
 cnt = ['restored_sites', 'restored_tables', 'restored_meas', 'restored_docs',
-       'nwis_sites', 'nwis_sites_le1979']
+       'nwis_sites', 'nwis_sites_le1979', 'tables_before_nwis', 'docs_before_nwis', 'wl_docs_before_nwis']
 out[cnt] = out[cnt].fillna(0).astype(int)
 
 has_r = out['restored_sites'] > 0
@@ -107,6 +126,8 @@ out['never_nwis']    = has_r & (out['nwis_sites'] == 0)
 out['no_hist_nwis']  = has_r & (out['nwis_sites'] > 0) & (out['nwis_sites_le1979'] == 0)
 out['predates_nwis'] = has_r & (out['restored_first_yr'] < out['nwis_first_yr'])
 out['yrs_before_nwis'] = (out['nwis_first_yr'] - out['restored_first_yr']).where(out['predates_nwis'])
+out['predates_nwis_2docs'] = has_r & (out['docs_before_nwis'] >= 2)
+out['predates_nwis_wl_2docs'] = has_r & (out['wl_docs_before_nwis'] >= 2)
 
 out = out.sort_values(['Priority', 'restored_meas'], ascending=[True, False])
 out.to_csv(out_path, index=False)
@@ -117,12 +138,14 @@ pri_order = ['High', 'Medium', 'Low', 'Very Low']
 summ = out.groupby('Priority').agg(
     basins=(key, 'size'), with_restored=('restored_sites', lambda x: (x > 0).sum()),
     never_nwis=('never_nwis', 'sum'), no_hist_nwis=('no_hist_nwis', 'sum'),
-    predates_nwis=('predates_nwis', 'sum')).reindex(pri_order)
+    predates_nwis=('predates_nwis', 'sum'), predates_2docs=('predates_nwis_2docs', 'sum'),
+    predates_wl_2docs=('predates_nwis_wl_2docs', 'sum')).reindex(pri_order)
 print('\n', summ)
 
 cols = ['Basin_Subbasin_Number', 'Basin_Subbasin_Name', 'Priority', 'restored_sites',
         'restored_meas', 'restored_docs', 'restored_first_yr', 'restored_last_yr',
-        'nwis_sites', 'nwis_sites_le1979', 'nwis_first_yr', 'yrs_before_nwis']
+        'nwis_sites', 'nwis_sites_le1979', 'nwis_first_yr', 'yrs_before_nwis', 'docs_before_nwis',
+        'wl_docs_before_nwis']
 hm = out[out['Priority'].isin(['High', 'Medium'])]
 pd.set_option('display.width', 250)
 for lab, mask in [('NEVER any NWIS well', hm['never_nwis']),
