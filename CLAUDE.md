@@ -2423,3 +2423,25 @@ Figures 1-4 regenerated and looked at (no layout problems). Figure 4: 92 restore
   NWIS 18,744 wells <=1979. Record starts earlier in 36 basins (any GW data) / 14 (dated water levels; 23
   basin-decades; median 2 decades earlier). Doc 1084 (1913 chemistry) alone gave 13 added decades -> 'other'.
   Site/measurement totals beyond the added-decade pages are not page-checked.
+
+## RESUME HERE (after Dec 1, 2026)
+- **Results outline (Claude Doc, Annette's):** https://claude.ai/artifact/QQ3pumMsBF4GHueYiSiqS7
+  Results 1 (stream discharge majority + record types, all-category table without Not Water Related), Result 2
+  (sites and spatial scope; focus areas incl. Figure 5 Solano and the page-checked SGMA basins), suggested Result 3
+  (early record / gaps), figure placement table, and the Figure 5 text cut from the caption.
+- Figure 5 is final (fig5_solano_coverage_change_band). Commit 2b8b077 pushed.
+
+## Session Log — December 2, 2026 — presentation animations
+- Animated GIFs of Figures 1, 3 (stream + groundwater), 4, 5 for Annette's presentation: scripts in
+  `code/presentation/` (README there), outputs `manuscript/presentation/*.gif` (+ `_last_frame.png`).
+  Slide style 16:9, 1600x900, large text, paper colours. Paper scripts untouched. Each script checks its
+  numbers vs the paper figure: Fig 1 16,407,290; Fig 3 stream 719/526/506, GW 1249/217/123 (= fig3_stats.csv);
+  Fig 4 92 restored / 38 NWIS sites; Fig 5 144 / 422 wells, 28 change wells, 1 NWIS square.
+  Fig 3 map frames are cumulative through each decade (grey = NWIS data by then; gold = NWIS-site HUC12 with
+  restored decades NWIS lacks; blue = restored, never an NWIS site); last frame = exact paper classes.
+- Later edits (Annette, Dec 2): Fig 4 map static (all sites), same width as the flow axes, NWIS squares larger
+  and behind restored circles; Fig 4 also as MP4 (`GifWriter.mp4 = True`, imageio-ffmpeg installed). Fig 5: no
+  legends, both panels the same size, final step = arrow + "NWIS well" label on the one NWIS well with readings in
+  both periods. `fig1_pie.py`: pie of measurement shares by water category (stream 86.9%, irrigation 5.6%,
+  reservoir 4.3%, groundwater 2.2%, WQ/precip/springs <0.4% each; total 16,407,290 = Figure 1) as a transparent
+  PNG + `fig1_with_pie.png` (Figure 1 final frame with the pie inset, no title).
